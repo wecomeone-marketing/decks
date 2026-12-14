@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Wecomeone brand manual</title>
+<link rel="icon" href="logo/wecomeone-icon-dark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --teal: #00e8b0; --teal-ink: #007a60; --ink: #111111; --paper: #f7f5f2; --white: #ffffff;
+    --muted: #55524d; --cream: #f2efe6; --mint: #d6f8ec; --line: #e4e0da; --stone: #d9d4cc;
+    --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--teal-ink); text-underline-offset: 0.2em; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 50; height: 56px; display: flex; align-items: center; gap: 22px; padding: 0 40px; background: rgba(17,17,17,0.96); backdrop-filter: blur(10px); color: #fff; }
+  .nav img { height: 24px; width: auto; margin-right: auto; }
+  .nav a { color: #bdbab4; text-decoration: none; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .nav a:hover { color: var(--teal); }
+  .nav-links { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+  @media (max-width: 1100px) { .nav-links { display: none; } }
+
+  /* layout */
+  .sec { padding: 110px 40px; }
+  .inner { max-width: 1180px; margin: 0 auto; }
+  .dark { background: var(--ink); color: #fff; }
+  .cream { background: var(--cream); }
+  .white { background: var(--white); }
+  .num { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: var(--teal-ink); text-transform: uppercase; }
+  .dark .num { color: var(--teal); }
+  h2.title { font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; margin: 14px 0 22px; }
+  h3 { font-size: 26px; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 10px; font-weight: 700; }
+  h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; color: var(--muted); }
+  .dark h4 { color: #bdbab4; }
+  .lead { font-size: 21px; line-height: 1.55; max-width: 760px; margin: 0; }
+  .body { max-width: 680px; color: var(--muted); margin: 14px 0 0; }
+  .dark .body { color: #bdbab4; }
+  .gap { margin-top: 64px; }
+  .gap-s { margin-top: 32px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 860px) { .grid2, .grid3, .grid4 { grid-template-columns: 1fr; } .sec { padding: 72px 20px; } .nav { padding: 0 20px; } }
+  .panel { border-radius: 14px; padding: 40px; display: flex; align-items: center; justify-content: center; min-height: 260px; position: relative; }
+  .panel.light { background: var(--white); border: 1px solid var(--line); }
+  .panel.ink { background: var(--ink); }
+  .panel.paper { background: var(--paper); border: 1px solid var(--line); }
+  .panel.teal { background: var(--teal); }
+  .panel.cream { background: var(--cream); }
+  .panel .tag { position: absolute; left: 18px; bottom: 14px; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .panel.ink .tag { color: #8f8b84; }
+  .cap { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .dark .cap { color: #bdbab4; }
+  ul.ticks { list-style: none; padding: 0; margin: 14px 0 0; }
+  ul.ticks li { padding: 10px 0 10px 30px; border-top: 1px solid var(--line); position: relative; }
+  .dark ul.ticks li { border-top-color: #2a2a2a; }
+  ul.ticks li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 14px; height: 3px; border-radius: 3px; background: var(--teal); }
+  ul.cross li::before { background: #d9534f; transform: rotate(45deg); }
+  ul.cross li::after { content: ''; position: absolute; left: 2px; top: 19px; width: 14px; height: 3px; border-radius: 3px; background: #d9534f; transform: rotate(-45deg); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 14px 12px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  .dark th, .dark td { border-top-color: #2a2a2a; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; }
+
+  /* marker (same as website) */
+  .marker { position: relative; display: inline-block; white-space: nowrap; }
+  .marker svg { position: absolute; left: -3%; bottom: -0.2em; width: 106%; height: 0.32em; overflow: visible; pointer-events: none; }
+  .marker path { fill: none; stroke: var(--teal); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset 0.9s cubic-bezier(0.6,0,0.2,1); }
+  .marker path + path { stroke-width: 2; opacity: 0.75; transition-delay: 0.35s; }
+  .marker.ink-line path { stroke: var(--teal-ink); }
+  .marker.is-drawn path { stroke-dashoffset: 0; }
+
+  /* cover */
+  .cover { min-height: min(calc(100vh - 56px), 920px); background: var(--ink); color: #fff; padding: 56px 40px; display: grid; grid-template-rows: auto 1fr auto; }
+  .cover-top { display: flex; justify-content: space-between; font-size: 13px; color: #8f8b84; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+  .cover-mid { display: flex; flex-direction: column; justify-content: center; max-width: 1180px; width: 100%; margin: 0 auto; }
+  .cover-mid img { width: min(640px, 80vw); }
+  .cover h1 { font-size: clamp(48px, 8vw, 120px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 800; margin: 72px 0 0; }
+  .cover h1 .t { color: var(--teal); }
+  .cover-bot { display: flex; justify-content: space-between; color: #8f8b84; font-size: 14px; max-width: 1180px; width: 100%; margin: 0 auto; }
+
+  /* contents */
+  .toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; margin-top: 40px; }
+  .toc a { display: flex; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; font-size: 19px; }
+  .toc a span { color: var(--teal-ink); font-size: 14px; padding-top: 4px; width: 26px; }
+  .toc a:hover { color: var(--teal-ink); }
+  @media (max-width: 860px) { .toc { grid-template-columns: 1fr; } }
+
+  /* principles */
+  .principle { border-top: 2px solid var(--ink); padding-top: 18px; }
+  .principle p { color: var(--muted); margin: 0; }
+  .dark .principle { border-top-color: var(--teal); }
+  .dark .principle p { color: #bdbab4; }
+  .quote { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; max-width: 900px; }
+
+  /* logo construction */
+  .construct { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 70px 40px; display: flex; justify-content: center; }
+  .construct .box { position: relative; outline: 1.5px dashed #9fd9c7; }
+  .construct .box img { width: min(620px, 70vw); }
+  .construct .x { position: absolute; background: rgba(0,232,176,0.18); border: 1px solid rgba(0,122,96,0.35); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--teal-ink); }
+  .misuse { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .misuse .stage { height: 160px; display: flex; align-items: center; justify-content: center; padding: 24px; position: relative; }
+  .misuse .stage img { width: 78%; }
+  .misuse p { margin: 0; padding: 14px 16px; font-size: 14px; border-top: 1px solid var(--line); }
+  .misuse p b { color: #c0392b; }
+
+  /* colour */
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--white); }
+  .sw .chip { height: 170px; padding: 18px; display: flex; align-items: flex-end; font-weight: 700; font-size: 20px; }
+  .sw.big .chip { height: 260px; font-size: 26px; }
+  .sw .info { padding: 16px 18px; font-size: 14px; line-height: 1.75; }
+  .sw .info b { display: inline-block; width: 74px; color: var(--muted); font-weight: 600; }
+  .ratio { display: flex; height: 64px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); margin-top: 18px; }
+  .ratio div { display: flex; align-items: center; padding-left: 14px; font-size: 13px; font-weight: 600; }
+  .pair { border-radius: 12px; padding: 22px; font-weight: 600; font-size: 18px; border: 1px solid var(--line); }
+  .pair small { display: block; font-size: 13px; font-weight: 500; margin-top: 6px; opacity: 0.8; }
+
+  /* type */
+  .specimen { font-size: clamp(90px, 15vw, 210px); line-height: 0.9; letter-spacing: -0.05em; font-weight: 800; }
+  .weights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .weights div { border-top: 1px solid var(--line); padding-top: 14px; font-size: 36px; letter-spacing: -0.02em; }
+  .weights small { display: block; font-size: 13px; color: var(--muted); letter-spacing: 0; font-weight: 500; }
+  .scale-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: baseline; padding: 22px 0; border-top: 1px solid var(--line); }
+  .scale-row .meta { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .scale-row .meta b { color: var(--ink); display: block; font-size: 14px; }
+  @media (max-width: 860px) { .scale-row { grid-template-columns: 1fr; } .weights { grid-template-columns: 1fr 1fr; } }
+  .split-demo { font-size: clamp(44px, 6vw, 84px); line-height: 1; letter-spacing: -0.04em; font-weight: 800; }
+  .split-demo .s2 { color: var(--teal); }
+  .label { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-ink); }
+  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; }
+  .btn-primary { background: var(--teal); color: var(--ink); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-outline { border: 2px solid var(--ink); color: var(--ink); }
+  .pill { display: inline-block; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 600; background: #fff; color: var(--ink); }
+
+  /* photography */
+  .photo { border-radius: 14px; overflow: hidden; aspect-ratio: 16/10; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo.tall { aspect-ratio: 4/5; }
+
+  /* voice */
+  .say { border-radius: 12px; padding: 22px 24px; font-size: 17px; }
+  .say.yes { background: var(--mint); }
+  .say.no { background: #f6e3e1; }
+  .say b { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+
+  /* ---------- APPLICATIONS (true to size proportions, sized with container units) ---------- */
+  .scene { border-radius: 16px; padding: 64px 40px; display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; position: relative; overflow: hidden; }
+  .scene.desk { background: radial-gradient(120% 90% at 30% 20%, #ece8e1 0%, #d9d3c9 60%, #cfc8bc 100%); }
+  .scene.dark-desk { background: radial-gradient(120% 90% at 30% 20%, #2b2b2b 0%, #191919 70%); }
+  .scene .note { position: absolute; right: 18px; bottom: 14px; font-size: 12px; color: rgba(0,0,0,0.45); font-weight: 600; }
+  .scene.dark-desk .note { color: rgba(255,255,255,0.4); }
+  .paper-sh { box-shadow: 0 1px 1px rgba(0,0,0,0.08), 0 8px 18px rgba(0,0,0,0.14), 0 30px 60px -20px rgba(0,0,0,0.35); }
+
+  .cq { container-type: inline-size; }
+  .cq.w-card { width: 380px; } .cq.w-a4 { width: 470px; } .cq.w-dl { width: 460px; } .cq.w-plaque { width: 520px; margin-bottom: 60px; } .cq.w-roll { width: 200px; }
+  .bcard { width: 100%; aspect-ratio: 85/55; border-radius: 6px; position: relative; overflow: hidden; }
+  .bcard.front { background: var(--ink); display: flex; align-items: center; justify-content: center; }
+  .bcard.front img { width: 54cqw; }
+  .bcard.back { background: #fff; padding: 8cqw 8cqw 7cqw; display: flex; flex-direction: column; }
+  .bcard.back .nm { font-size: 5.4cqw; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+  .bcard.back .rl { font-size: 3.3cqw; color: var(--muted); margin-top: 1.4cqw; }
+  .bcard.back .ct { margin-top: auto; font-size: 3.2cqw; line-height: 1.65; }
+  .bcard.back .ct span { color: var(--teal-ink); font-weight: 600; display: inline-block; width: 6cqw; }
+  .bcard.back .mk { position: absolute; right: 8cqw; top: 8cqw; width: 13cqw; }
+  .rot-a { transform: rotate(-6deg) translateY(10px); }
+  .rot-b { transform: rotate(4deg); }
+
+  .a4 { width: 100%; aspect-ratio: 210/297; background: #fff; position: relative; padding: 9.5cqw 9.5cqw 0; }
+  .a4 .lg { width: 34cqw; }
+  .a4 .addr { position: absolute; right: 9.5cqw; top: 9.5cqw; text-align: right; font-size: 1.75cqw; line-height: 1.6; color: var(--muted); }
+  .a4 .to { margin-top: 13cqw; font-size: 2.05cqw; line-height: 1.6; }
+  .a4 .date { margin-top: 5cqw; font-size: 2.05cqw; color: var(--muted); }
+  .a4 .subj { margin-top: 5cqw; font-size: 2.6cqw; font-weight: 700; letter-spacing: -0.01em; }
+  .a4 .txt { margin-top: 3cqw; font-size: 2.05cqw; line-height: 1.7; color: #2b2a28; }
+  .a4 .txt p { margin: 0 0 2.4cqw; }
+  .a4 .sgn { font-size: 2.05cqw; margin-top: 4cqw; }
+  .a4 .foot { position: absolute; left: 9.5cqw; right: 9.5cqw; bottom: 6cqw; border-top: 0.25cqw solid var(--teal); padding-top: 2.2cqw; display: flex; justify-content: space-between; font-size: 1.55cqw; color: var(--muted); line-height: 1.6; }
+
+  .pad { width: 100%; aspect-ratio: 148/210; background: #fff; position: relative; border-top: 3.2cqw solid var(--ink); }
+  .pad .hd { display: flex; justify-content: space-between; align-items: center; padding: 6cqw 8cqw 3cqw; }
+  .pad .hd img { width: 30cqw; }
+  .pad .hd span { font-size: 2.6cqw; color: var(--muted); }
+  .pad .lines { position: absolute; left: 8cqw; right: 8cqw; top: 22cqw; bottom: 14cqw; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(6.2cqw - 1px), #dcd7cf calc(6.2cqw - 1px), #dcd7cf 6.2cqw); }
+  .pad .ft { position: absolute; left: 8cqw; right: 8cqw; bottom: 5cqw; font-size: 2.6cqw; color: var(--muted); display: flex; justify-content: space-between; }
+  .pad .ft b { color: var(--ink); font-weight: 600; }
+  .pad-stack { position: relative; width: 330px; container-type: inline-size; }
+  .pad-stack::before, .pad-stack::after { content: ''; position: absolute; inset: 0; background: #fff; border-radius: 2px; }
+  .pad-stack::before { transform: translate(6px, 6px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+  .pad-stack::after { transform: translate(3px, 3px); }
+  .pad-stack .pad { z-index: 1; }
+
+  .dl { width: 100%; aspect-ratio: 220/110; background: #fff; position: relative; padding: 6cqw; }
+  .dl img { width: 26cqw; }
+  .dl .ret { font-size: 1.7cqw; color: var(--muted); margin-top: 2.6cqw; line-height: 1.55; }
+  .dl .win { position: absolute; left: 50%; top: 45%; width: 40cqw; height: 20cqw; border: 0.2cqw solid #e4e0da; border-radius: 1cqw; }
+  .dl .strip { position: absolute; left: 0; right: 0; bottom: 0; height: 2.2cqw; background: var(--teal); }
+
+  .wall { background: linear-gradient(180deg, #e9e4dc 0%, #ddd6cb 100%); border-radius: 16px; height: 560px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .wall::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, #a59d91, #8e867a); }
+  .plaque { width: 100%; aspect-ratio: 600/400; background: var(--ink); border-radius: 6px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 10cqw; position: relative; box-shadow: 0 2px 2px rgba(0,0,0,0.2), 0 30px 50px -18px rgba(0,0,0,0.55); }
+  .plaque img { width: 70cqw; }
+  .plaque .ad { position: absolute; left: 10cqw; bottom: 8cqw; font-size: 2.6cqw; color: #8f8b84; letter-spacing: 0.04em; }
+  .plaque .bolt { position: absolute; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9e9e9, #888); }
+
+  .window { background: linear-gradient(160deg, #263238 0%, #11181c 60%, #0b0f12 100%); border-radius: 16px; height: 560px; position: relative; overflow: hidden; container-type: inline-size; }
+  .window .frame { position: absolute; inset: 0; border: 18px solid #2b2b2b; border-radius: 16px; }
+  .window .mullion { position: absolute; top: 0; bottom: 0; left: 50%; width: 14px; background: #2b2b2b; }
+  .window .glare { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.07) 38%, transparent 46%, transparent 60%, rgba(255,255,255,0.05) 66%, transparent 72%); }
+  .window .vinyl { position: absolute; left: 7%; top: 34%; width: 36%; }
+  .window .vinyl-sub { position: absolute; left: 7%; top: 52%; color: rgba(255,255,255,0.78); font-size: 1.15cqw; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 500; }
+  .window .hours { position: absolute; left: calc(50% + 7%); top: 34%; color: rgba(255,255,255,0.78); font-size: 1.25cqw; line-height: 1.9; }
+  .window .hours b { color: #fff; font-weight: 600; display: block; margin-bottom: 0.6cqw; letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.05cqw; }
+
+  .sig-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 28px 32px; font-family: Arial, Helvetica, sans-serif; }
+  .sig-box .mail { font-size: 14px; color: #555; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px; }
+  .sig { display: flex; gap: 18px; align-items: center; font-family: Arial, Helvetica, sans-serif; }
+  .sig .photo-s { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; flex: none; }
+  .sig .photo-s img { width: 100%; height: 100%; object-fit: cover; }
+  .sig .t { font-size: 13px; line-height: 1.55; color: #333; border-left: 3px solid var(--teal); padding-left: 16px; }
+  .sig .t b { font-size: 15px; color: #111; }
+  .sig .t a { color: #007a60; text-decoration: none; }
+  .sig .t img { height: 18px; width: auto; margin-bottom: 6px; }
+
+  .social { display: grid; grid-template-columns: 220px 1fr; gap: 24px; align-items: center; }
+  .avatar { width: 180px; height: 180px; border-radius: 50%; overflow: hidden; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .li-cover { aspect-ratio: 1584/396; border-radius: 12px; background: var(--ink); position: relative; overflow: hidden; display: flex; align-items: center; padding-left: 34cqw; }
+  .li-cover .ln { font-size: 4.2cqw; line-height: 1; letter-spacing: -0.04em; font-weight: 800; color: #fff; }
+  .li-cover .ln span { color: var(--teal); }
+  .li-cover .url { position: absolute; right: 4cqw; bottom: 3.4cqw; font-size: 1.4cqw; color: #8f8b84; }
+  .li-cover .safe { position: absolute; left: 3cqw; bottom: 0; width: 25cqw; height: 50%; border: 1px dashed rgba(255,255,255,0.25); border-bottom: 0; border-radius: 8px 8px 0 0; font-size: 1.1cqw; color: rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; text-align: center; }
+
+  .slide { aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; position: relative; }
+  .slide.s-dark { background: var(--ink); color: #fff; padding: 7cqw; }
+  .slide.s-light { background: var(--paper); color: var(--ink); padding: 7cqw; border: 1px solid var(--line); }
+  .slide .k { font-size: 1.6cqw; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); }
+  .slide.s-light .k { color: var(--teal-ink); }
+  .slide .h { font-size: 6.4cqw; line-height: 1; letter-spacing: -0.04em; font-weight: 800; margin-top: 3cqw; }
+  .slide .h .tl { color: var(--teal); }
+  .slide .p { font-size: 2cqw; margin-top: 3cqw; max-width: 60cqw; color: #bdbab4; line-height: 1.5; }
+  .slide.s-light .p { color: var(--muted); }
+  .slide .lg { position: absolute; right: 6cqw; bottom: 5cqw; width: 16cqw; }
+  .slide .pg { position: absolute; left: 7cqw; bottom: 5cqw; font-size: 1.4cqw; color: #8f8b84; }
+
+  /* downloads */
+  .file { display: flex; gap: 18px; align-items: center; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 16px; text-decoration: none; color: var(--ink); }
+  .file .th { width: 110px; height: 64px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .file .th img { max-width: 80%; max-height: 70%; }
+  .file b { display: block; font-size: 15px; }
+  .file small { color: var(--muted); font-size: 13px; }
+  .status { display: inline-block; background: #fff3cd; color: #6b5200; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+
+  footer.end { background: var(--ink); color: #8f8b84; padding: 60px 40px; font-size: 14px; }
+  footer.end .inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer.end img { height: 30px; width: auto; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <img src="logo/wecomeone-logo-reversed.svg" alt="Wecomeone">
+  <div class="nav-links">
+    <a href="#brand">Brand</a><a href="#name">Name</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a>
+    <a href="#elements">Elements</a><a href="#photography">Photography</a><a href="#voice">Voice</a><a href="#stationery">Stationery</a>
+    <a href="#signage">Signage</a><a href="#digital">Digital</a><a href="#downloads">Downloads</a>
+  </div>
+</nav>
+
+<!-- COVER -->
+<header class="cover">
+  <div class="cover-top"><span>Brand manual</span><span>Version 1.0 · December 2026</span></div>
+  <div class="cover-mid">
+    <img src="logo/wecomeone-logo-reversed.svg" alt="Wecomeone">
+    <h1>Let's put the pieces<br><span class="t marker">together.</span></h1>
+  </div>
+  <div class="cover-bot"><span>Wecomeone Marketing And Comms · Larnaka, Cyprus</span><span>wecomeone.me</span></div>
+</header>
+
+<!-- CONTENTS -->
+<section class="sec white">
+  <div class="inner">
+    <span class="num">Contents</span>
+    <h2 class="title">How to use this manual</h2>
+    <p class="lead">This manual shows how Wecomeone looks, sounds and shows up, on screen, on paper and on the street. Use it when you design anything for Wecomeone, or brief someone who does.</p>
+    <p class="body">If something you need isn't covered here, keep it simple, keep it real, and ask our founder before it goes out.</p>
+    <div class="toc">
+      <a href="#brand"><span>01</span>Our brand</a>
+      <a href="#name"><span>02</span>Our name</a>
+      <a href="#logo"><span>03</span>Logo</a>
+      <a href="#colour"><span>04</span>Colour</a>
+      <a href="#type"><span>05</span>Typography</a>
+      <a href="#elements"><span>06</span>Graphic elements</a>
+      <a href="#photography"><span>07</span>Photography</a>
+      <a href="#voice"><span>08</span>Tone of voice</a>
+      <a href="#stationery"><span>09</span>Stationery</a>
+      <a href="#signage"><span>10</span>Signage</a>
+      <a href="#digital"><span>11</span>Digital</a>
+      <a href="#downloads"><span>12</span>Downloads</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 BRAND -->
+<section class="sec dark" id="brand">
+  <div class="inner">
+    <span class="num">01 · Our brand</span>
+    <h2 class="title">Who we are</h2>
+    <p class="lead">Wecomeone is a boutique marketing agency in Larnaka, working with companies in Cyprus and beyond. We study your business first, then build the strategy and deliver it.</p>
+
+    <div class="grid2 gap">
+      <div>
+        <h4>What we do</h4>
+        <p class="body" style="margin-top:0">Bigger plans start with The Complete Picture, a four week strategy for your business, built from the inside. Then there are two ways forward: we become your marketing team, or we become one with your team.</p>
+      </div>
+      <div>
+        <h4>Who it's for</h4>
+        <p class="body" style="margin-top:0">Growing companies that already have the pieces: a good product, a capable team, some marketing. What's missing is a plan that puts the pieces together.</p>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h4>Our principles</h4>
+      <div class="grid4 gap-s">
+        <div class="principle"><h3>Study first</h3><p>We visit your business, talk to your team and customers, and study your numbers and competitors before we suggest anything.</p></div>
+        <div class="principle"><h3>We become one</h3><p>We work as part of your company, not as a supplier on the side. The name says it.</p></div>
+        <div class="principle"><h3>No one in between</h3><p>No account managers in between. Our founder leads every strategy and every quarterly review.</p></div>
+        <div class="principle"><h3>Fewer clients</h3><p>Fewer clients, more attention. We work with a selected client portfolio each year.</p></div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h4>The idea behind the identity</h4>
+      <p class="quote">The pieces are already there. We put them <span class="marker">together</span>, by hand, with you.</p>
+      <p class="body">The hand-drawn line under "we" is the signature of the brand. It underlines the most important word in our name: we. It's drawn, not set, because the work is personal.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 NAME -->
+<section class="sec white" id="name">
+  <div class="inner">
+    <span class="num">02 · Our name</span>
+    <h2 class="title">How to write Wecomeone</h2>
+    <p class="lead">In the logo the name is always lowercase. In sentences it's one word with a capital W: Wecomeone.</p>
+    <div class="grid2 gap">
+      <div>
+        <h4>Right</h4>
+        <ul class="ticks">
+          <li><b>Wecomeone</b> in running text</li>
+          <li><b>Wecomeone Marketing And Comms</b> as the trading name (Google, invoices, directories)</li>
+          <li><b>A.A. MARKETING AND COMMS LTD</b> as the legal name, with registration HE444177, on letterheads and contracts</li>
+          <li><b>wecomeone.me</b> for the website, always without www or https in print</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Wrong</h4>
+        <ul class="ticks cross">
+          <li>WeComeOne, WECOMEONE or We Come One</li>
+          <li>wecomeone in a sentence (lowercase belongs only to the logo)</li>
+          <li>Wecomeone Agency, Wecomeone Ltd</li>
+          <li>Typing the name in a font to stand in for the logo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gap">
+      <h4>Names we always use the same way</h4>
+      <table>
+        <tr><th style="width:34%">Name</th><th>What it is</th></tr>
+        <tr><td><b>The Complete Picture</b></td><td>Our four week strategy. Always with "The" and capitals.</td></tr>
+        <tr><td><b>Free call</b></td><td>The free 30 minute call. The button says "Book a free call".</td></tr>
+        <tr><td><b>Services</b></td><td>Branding, Content Marketing, Google Ads, Social Media Management, Web Design, Web Development, Marketing training. One name per service, everywhere.</td></tr>
+        <tr><td><b>Our founder</b></td><td>In body copy we say "our founder". The name Andreas Andronikou appears under his photo and on his own stationery.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LOGO -->
+<section class="sec" id="logo">
+  <div class="inner">
+    <span class="num">03 · Logo</span>
+    <h2 class="title">The logo</h2>
+    <p class="lead">A lowercase wordmark: "we" in bold, "comeone" in regular, with the hand-drawn marker line under "we". The line is the same one used on the website.</p>
+
+    <div class="grid2 gap">
+      <div class="panel light" style="min-height:340px"><img src="logo/wecomeone-logo-primary.svg" alt="Primary logo" style="width:78%"><span class="tag">Primary · on light</span></div>
+      <div class="panel ink" style="min-height:340px"><img src="logo/wecomeone-logo-reversed.svg" alt="Reversed logo" style="width:78%"><span class="tag">Reversed · on dark</span></div>
+    </div>
+    <p class="cap">Use the primary logo on white, off white and cream. Use the reversed logo on black and on photos dark enough to keep it clear.</p>
+
+    <div class="gap">
+      <h3>Logo with descriptor</h3>
+      <p class="body" style="margin-top:0">For letterheads, signage and anywhere people may not know us yet. Online and in small spaces, use the logo on its own.</p>
+      <div class="grid2 gap-s">
+        <div class="panel light"><img src="logo/wecomeone-logo-descriptor-primary.svg" alt="Logo with descriptor" style="width:72%"><span class="tag">Descriptor · on light</span></div>
+        <div class="panel ink"><img src="logo/wecomeone-logo-descriptor-reversed.svg" alt="Logo with descriptor, reversed" style="width:72%"><span class="tag">Descriptor · on dark</span></div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>One colour versions</h3>
+      <p class="body" style="margin-top:0">For single colour printing, engraving, embossing, stamps and faxes. The marker line takes the same colour as the letters.</p>
+      <div class="grid2 gap-s">
+        <div class="panel light"><img src="logo/wecomeone-logo-black.svg" alt="Black logo" style="width:72%"><span class="tag">Black</span></div>
+        <div class="panel ink"><img src="logo/wecomeone-logo-white.svg" alt="White logo" style="width:72%"><span class="tag">White</span></div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>The icon</h3>
+      <p class="body" style="margin-top:0">"we" with the marker line. For profile pictures, the favicon, app icons and anywhere square. Never use the icon next to the full logo.</p>
+      <div class="grid4 gap-s">
+        <div class="panel paper" style="min-height:220px"><img src="logo/wecomeone-icon-dark.svg" alt="Icon, dark" style="width:140px"><span class="tag">Main</span></div>
+        <div class="panel paper" style="min-height:220px"><img src="logo/wecomeone-icon-teal.svg" alt="Icon, teal" style="width:140px"><span class="tag">Teal</span></div>
+        <div class="panel paper" style="min-height:220px"><img src="logo/wecomeone-icon-light.svg" alt="Icon, light" style="width:140px"><span class="tag">Light</span></div>
+        <div class="panel paper" style="min-height:220px;gap:16px">
+          <img src="logo/wecomeone-icon-dark.svg" alt="" style="width:48px"><img src="logo/wecomeone-icon-dark.svg" alt="" style="width:32px"><img src="logo/wecomeone-icon-dark.svg" alt="" style="width:20px">
+          <span class="tag">Small sizes</span></div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>Clear space</h3>
+      <p class="body" style="margin-top:0">Keep a clear space around the logo equal to the height of the letter "e" (marked x). Nothing goes inside it: no text, no edges, no other logos.</p>
+      <div class="construct gap-s">
+        <div class="box">
+          <img src="logo/wecomeone-logo-primary.svg" alt="Clear space">
+          <div class="x" style="left:-58px;top:0;width:52px;height:100%">x</div>
+          <div class="x" style="right:-58px;top:0;width:52px;height:100%">x</div>
+          <div class="x" style="left:0;top:-58px;width:100%;height:52px">x</div>
+          <div class="x" style="left:0;bottom:-58px;width:100%;height:52px">x</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2 gap">
+      <div>
+        <h3>Minimum size</h3>
+        <table>
+          <tr><th>Version</th><th>Print</th><th>Screen</th></tr>
+          <tr><td>Logo</td><td>25 mm wide</td><td>100 px wide</td></tr>
+          <tr><td>Logo with descriptor</td><td>40 mm wide</td><td>180 px wide</td></tr>
+          <tr><td>Icon</td><td>8 mm</td><td>16 px</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Placement</h3>
+        <ul class="ticks">
+          <li>Top left on documents, letterheads, slides and web pages</li>
+          <li>Centred only on covers, business card fronts and signs</li>
+          <li>On photos, place it on a calm, even area, never over faces or busy detail</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>Don't</h3>
+      <div class="grid3 gap-s">
+        <div class="misuse"><div class="stage"><img src="logo/wecomeone-logo-primary.svg" alt="" style="transform:scaleX(1.35) scaleY(0.8)"></div><p><b>Don't</b> stretch or squash it.</p></div>
+        <div class="misuse"><div class="stage"><img src="logo/wecomeone-logo-primary.svg" alt="" style="filter:hue-rotate(150deg) saturate(2)"></div><p><b>Don't</b> change the colours.</p></div>
+        <div class="misuse"><div class="stage"><img src="logo/wecomeone-logo-primary.svg" alt="" style="transform:rotate(-12deg)"></div><p><b>Don't</b> rotate or tilt it.</p></div>
+        <div class="misuse"><div class="stage" style="background:var(--teal)"><img src="logo/wecomeone-logo-primary.svg" alt=""></div><p><b>Don't</b> put the teal line on teal. Use the black version.</p></div>
+        <div class="misuse"><div class="stage" style="background:url(img/bitter-drops.webp) center/cover"><img src="logo/wecomeone-logo-primary.svg" alt=""></div><p><b>Don't</b> place it on busy or low contrast photos.</p></div>
+        <div class="misuse"><div class="stage"><span style="font-size:34px;letter-spacing:-0.045em"><b>we</b>come<b>one</b></span></div><p><b>Don't</b> retype it, add effects or move the line.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COLOUR -->
+<section class="sec white" id="colour">
+  <div class="inner">
+    <span class="num">04 · Colour</span>
+    <h2 class="title">Colour</h2>
+    <p class="lead">Black and warm off white do most of the work. Teal is the spark: the marker line, the main button, one key word. Use it with care and it stays special.</p>
+
+    <div class="grid3 gap">
+      <div class="sw big"><div class="chip" style="background:#00e8b0">Teal</div><div class="info"><b>HEX</b>#00E8B0<br><b>RGB</b>0 232 176<br><b>CMYK</b>65 0 45 0<br><b>Pantone</b>3385 C (closest)</div></div>
+      <div class="sw big"><div class="chip" style="background:#111;color:#fff">Ink</div><div class="info"><b>HEX</b>#111111<br><b>RGB</b>17 17 17<br><b>CMYK</b>60 40 40 100 (rich black)<br><b>Pantone</b>Black 6 C</div></div>
+      <div class="sw big"><div class="chip" style="background:#f7f5f2">Paper</div><div class="info"><b>HEX</b>#F7F5F2<br><b>RGB</b>247 245 242<br><b>CMYK</b>2 2 4 0<br><b>Print</b>Warm white stock</div></div>
+    </div>
+    <h4 class="gap">Supporting colours</h4>
+    <div class="grid4">
+      <div class="sw"><div class="chip" style="background:#007a60;color:#fff">Teal ink</div><div class="info"><b>HEX</b>#007A60<br><b>RGB</b>0 122 96<br><b>CMYK</b>90 25 65 15<br><b>Pantone</b>335 C</div></div>
+      <div class="sw"><div class="chip" style="background:#f2efe6">Cream</div><div class="info"><b>HEX</b>#F2EFE6<br><b>RGB</b>242 239 230<br><b>CMYK</b>4 4 10 0</div></div>
+      <div class="sw"><div class="chip" style="background:#d6f8ec">Mint</div><div class="info"><b>HEX</b>#D6F8EC<br><b>RGB</b>214 248 236<br><b>CMYK</b>15 0 10 0</div></div>
+      <div class="sw"><div class="chip" style="background:#55524d;color:#fff">Stone</div><div class="info"><b>HEX</b>#55524D<br><b>RGB</b>85 82 77<br><b>CMYK</b>0 4 9 67</div></div>
+    </div>
+    <p class="cap">CMYK and Pantone values are the closest matches. Always ask the printer for a proof: bright teal is hard to print and changes with the paper.</p>
+
+    <div class="gap">
+      <h3>Balance</h3>
+      <p class="body" style="margin-top:0">Roughly how much of each colour a page, post or document should use.</p>
+      <div class="ratio">
+        <div style="flex:46;background:#f7f5f2">Paper and white 46%</div>
+        <div style="flex:32;background:#111;color:#fff">Ink 32%</div>
+        <div style="flex:12;background:#f2efe6">Cream and mint 12%</div>
+        <div style="flex:10;background:#00e8b0">Teal 10%</div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>Readable pairs</h3>
+      <p class="body" style="margin-top:0">Teal is bright, so it works as text only on dark backgrounds. On light backgrounds, use teal ink for text, labels and links.</p>
+      <div class="grid4 gap-s">
+        <div class="pair" style="background:#111;color:#00e8b0">Teal on ink<small>Headlines, labels ✓</small></div>
+        <div class="pair" style="background:#fff;color:#007a60">Teal ink on white<small>Labels, links ✓</small></div>
+        <div class="pair" style="background:#00e8b0;color:#111">Ink on teal<small>Buttons, bands ✓</small></div>
+        <div class="pair" style="background:#fff;color:#00e8b0">Teal on white<small style="color:#c0392b">Never for text ✗</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 TYPE -->
+<section class="sec" id="type">
+  <div class="inner">
+    <span class="num">05 · Typography</span>
+    <h2 class="title">Plus Jakarta Sans</h2>
+    <p class="lead">One typeface for everything: friendly, modern and very readable. It's free from Google Fonts, so anyone can install it.</p>
+    <div class="grid2 gap" style="align-items:end">
+      <div class="specimen">Aa<span style="color:var(--teal)">.</span></div>
+      <div>
+        <p style="font-size:28px;letter-spacing:-0.02em;line-height:1.3;margin:0">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 € & @ ? ! ( ) “ ”</p>
+        <p class="cap">Download: <a href="https://fonts.google.com/specimen/Plus+Jakarta+Sans" target="_blank" rel="noopener">fonts.google.com/specimen/Plus+Jakarta+Sans</a></p>
+      </div>
+    </div>
+    <div class="weights gap">
+      <div style="font-weight:400">Regular<small>400 · body text</small></div>
+      <div style="font-weight:500">Medium<small>500 · lead text, descriptor</small></div>
+      <div style="font-weight:600">SemiBold<small>600 · labels, buttons</small></div>
+      <div style="font-weight:800">ExtraBold<small>700 to 800 · headlines</small></div>
+    </div>
+
+    <div class="gap">
+      <h3>Hierarchy</h3>
+      <div class="scale-row"><div class="meta"><b>Headline</b>ExtraBold 800 · tracking −3.5% · line height 1.0</div><div style="font-size:64px;font-weight:800;letter-spacing:-0.035em;line-height:1">Fewer clients.</div></div>
+      <div class="scale-row"><div class="meta"><b>Section title</b>Bold 700 · tracking −3% · line height 1.1</div><div style="font-size:42px;font-weight:700;letter-spacing:-0.03em;line-height:1.1">No account managers in between.</div></div>
+      <div class="scale-row"><div class="meta"><b>Subheading</b>Bold 700 · tracking −2%</div><div style="font-size:26px;font-weight:700;letter-spacing:-0.02em">We become one with your team</div></div>
+      <div class="scale-row"><div class="meta"><b>Lead</b>Regular 400 · 21 px / 12 pt · line height 1.5</div><div style="font-size:21px;line-height:1.5">A four week strategy for your business, built from the inside.</div></div>
+      <div class="scale-row"><div class="meta"><b>Body</b>Regular 400 · 17 px / 10 pt · line height 1.6</div><div style="color:var(--muted)">Our founder leads every strategy and every quarterly review, and you always deal directly with the people responsible for your work.</div></div>
+      <div class="scale-row"><div class="meta"><b>Label</b>SemiBold 600 · capitals · tracking +8%</div><div class="label">Our strategy</div></div>
+    </div>
+
+    <div class="grid2 gap">
+      <div>
+        <h3>The two tone headline</h3>
+        <p class="body" style="margin-top:0">Our signature headline: two short lines, the second in teal on dark backgrounds. Use it once per page or layout, for the main message.</p>
+      </div>
+      <div class="panel ink" style="justify-content:flex-start;padding:48px"><div class="split-demo" style="color:#fff">Fewer clients.<br><span class="s2">More attention.</span></div></div>
+    </div>
+
+    <div class="gap">
+      <h3>When the font isn't available</h3>
+      <p class="body" style="margin-top:0">In Word, Outlook, Gmail and Google Docs, use <b>Arial</b> where Plus Jakarta Sans can't be installed or embedded. Never substitute a script, serif or condensed font.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 ELEMENTS -->
+<section class="sec dark" id="elements">
+  <div class="inner">
+    <span class="num">06 · Graphic elements</span>
+    <h2 class="title">The marker line</h2>
+    <p class="lead">The hand-drawn line from the logo also underlines key words in headlines. It's the one graphic element of the brand.</p>
+    <div class="grid2 gap">
+      <div class="panel" style="background:#1b1b1b;min-height:300px;justify-content:flex-start;padding:48px"><div class="split-demo" style="color:#fff">Let's put the pieces<br><span class="s2 marker">together.</span></div></div>
+      <div class="panel cream" style="min-height:300px;justify-content:flex-start;padding:48px"><div class="split-demo" style="color:var(--ink);font-size:clamp(38px,4.6vw,64px)"><span style="white-space:nowrap">We <span class="marker ink-line">become one</span>.</span></div></div>
+    </div>
+    <div class="grid2 gap">
+      <div>
+        <h4>Rules</h4>
+        <ul class="ticks">
+          <li>One marker line per layout, under one word or a short phrase</li>
+          <li>Teal on dark backgrounds, teal ink on light ones</li>
+          <li>Always the same drawn shape: two strokes, the second thinner</li>
+          <li>On screen it draws itself in, left to right, in under a second</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Avoid</h4>
+        <ul class="ticks cross">
+          <li>Puzzle pieces, puzzle icons or jigsaw shapes</li>
+          <li>Stock icons, clip art and decorative illustrations</li>
+          <li>Drop shadows, gradients and glows on text</li>
+          <li>More than one marker line in the same view</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gap">
+      <h3>Buttons and labels</h3>
+      <div class="panel" style="background:var(--paper);gap:18px;flex-wrap:wrap;min-height:180px">
+        <a class="btn btn-primary">Book a free call</a><a class="btn btn-dark">See The Complete Picture</a><a class="btn btn-outline">Our work</a><span class="pill">Branding</span><span class="label">Case study</span>
+      </div>
+      <p class="cap">Buttons are rounded pills. The main action is teal with black text. One main button per screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PHOTOGRAPHY -->
+<section class="sec white" id="photography">
+  <div class="inner">
+    <span class="num">07 · Photography</span>
+    <h2 class="title">Real people. Real work.</h2>
+    <p class="lead">We show our work, our clients and our city as they really are. Natural light, honest moments, rich colour.</p>
+    <div class="grid3 gap">
+      <div class="photo"><img src="img/strategy-meeting.webp" alt="Strategy meeting in Larnaka" loading="lazy"></div>
+      <div class="photo"><img src="img/training.webp" alt="Marketing training session" loading="lazy"></div>
+      <div class="photo"><img src="img/larnaka.webp" alt="Larnaka salt lake at sunset" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="photo"><img src="img/bitter-drops.webp" alt="Cocktail photography for Bitter Drops" loading="lazy" style="object-position:30% 50%"></div>
+      <div class="photo"><img src="img/m-house.webp" alt="M House branding" loading="lazy" style="object-position:50% 50%"></div>
+      <div class="photo"><img src="img/founder.webp" alt="Our founder" loading="lazy" style="object-position:50% 30%"></div>
+    </div>
+    <div class="grid2 gap">
+      <div><h4>Do</h4><ul class="ticks">
+        <li>Our own work, our clients' places and products</li>
+        <li>People working: meetings, workshops, shoots, training</li>
+        <li>Larnaka and Cyprus, when location matters</li>
+        <li>Room to breathe, so text and the logo can sit on a calm area</li>
+      </ul></div>
+      <div><h4>Don't</h4><ul class="ticks cross">
+        <li>Generic stock: handshakes, laptops on white desks, posed teams</li>
+        <li>Pictures of abstract ideas, puzzle pieces or charts going up</li>
+        <li>Heavy filters, frames or text baked into the photo</li>
+        <li>AI images presented as real clients or real results</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 VOICE -->
+<section class="sec cream" id="voice">
+  <div class="inner">
+    <span class="num">08 · Tone of voice</span>
+    <h2 class="title">Plain, direct, warm</h2>
+    <p class="lead">We write the way our founder talks to a client across the table: clearly, honestly, without jargon or hype.</p>
+    <div class="grid3 gap">
+      <div class="principle"><h3>Plain</h3><p>Short sentences and everyday words. If a client wouldn't say it, we don't write it.</p></div>
+      <div class="principle"><h3>Honest</h3><p>No invented numbers, no promises we can't keep. "Often", not "always". Facts we can back up.</p></div>
+      <div class="principle"><h3>Personal</h3><p>"We" and "you". We talk to one business at a time, about their business.</p></div>
+    </div>
+    <div class="grid2 gap">
+      <div class="say yes"><b>We say</b>We study your business first, then build the strategy and deliver it.</div>
+      <div class="say no"><b>We don't say</b>We're a full-service, data-driven agency delivering proven ROI through 360° solutions.</div>
+      <div class="say yes"><b>We say</b>Fewer clients. More attention.</div>
+      <div class="say no"><b>We don't say</b>Leading experts trusted by hundreds of brands worldwide!</div>
+    </div>
+    <div class="gap">
+      <h3>Writing rules</h3>
+      <table>
+        <tr><td style="width:34%"><b>British English</b></td><td>organise, colour, programme, centre</td></tr>
+        <tr><td><b>No long dashes</b></td><td>No em dashes (—) or en dashes (–). Use a full stop, comma or colon instead.</td></tr>
+        <tr><td><b>"Our founder"</b></td><td>Not "our CEO", "our experts" or "our team of specialists".</td></tr>
+        <tr><td><b>No invented statistics</b></td><td>Only numbers from our own work or a named source.</td></tr>
+        <tr><td><b>Prices</b></td><td>€2,500 plus VAT. Euro sign first, comma for thousands.</td></tr>
+        <tr><td><b>Places</b></td><td>Larnaka (not Larnaca) in our own copy. Cyprus.</td></tr>
+        <tr><td><b>Headlines</b></td><td>Sentence case, short, with a full stop: "Clear thinking on marketing."</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 09 STATIONERY -->
+<section class="sec white" id="stationery">
+  <div class="inner">
+    <span class="num">09 · Stationery</span>
+    <h2 class="title">Business cards</h2>
+    <p class="lead">85 × 55 mm. Black front with the reversed logo, white back with the contact details. Uncoated 400 gsm card, teal line in spot colour if the budget allows.</p>
+    <div class="scene desk gap-s">
+      <div class="cq w-card rot-a"><div class="bcard front paper-sh"><img src="logo/wecomeone-logo-reversed.svg" alt="Business card front"></div></div>
+      <div class="cq w-card rot-b"><div class="bcard back paper-sh">
+        <img class="mk" src="logo/wecomeone-symbol-primary.svg" alt="">
+        <div class="nm">Andreas Andronikou</div>
+        <div class="rl">Your Marketing Partner</div>
+        <div class="ct"><span>T</span>+357 99 007611<br><span>E</span>hello@wecomeone.me<br><span>W</span>wecomeone.me<br><span>A</span>Agiou Lazarou 40, 6020 Larnaka, Cyprus</div>
+      </div></div>
+      <span class="note">Photo mockup to follow</span>
+    </div>
+
+    <div class="grid2 gap">
+      <div>
+        <h3>Letterhead</h3>
+        <p class="body" style="margin-top:0">A4. Logo top left, address top right, company details in the footer above a thin teal line. Body text in Plus Jakarta Sans (or Arial in Word) at 10 pt.</p>
+        <table class="gap-s">
+          <tr><td>Size</td><td>A4, 210 × 297 mm</td></tr>
+          <tr><td>Margins</td><td>20 mm all round</td></tr>
+          <tr><td>Logo</td><td>70 mm wide, top left</td></tr>
+          <tr><td>Paper</td><td>Uncoated white, 120 gsm</td></tr>
+        </table>
+      </div>
+      <div class="scene desk" style="padding:48px 20px">
+        <div class="cq w-a4"><div class="a4 paper-sh">
+          <img class="lg" src="logo/wecomeone-logo-primary.svg" alt="">
+          <div class="addr">Agiou Lazarou 40<br>6020 Larnaka, Cyprus<br>+357 99 007611<br>wecomeone.me</div>
+          <div class="to">Client name<br>Company<br>Street, City</div>
+          <div class="date">14 December 2026</div>
+          <div class="subj">Your Complete Picture: next steps</div>
+          <div class="txt"><p>Dear Client,</p><p>Thank you for your time last week. As promised, here is a short summary of what we agreed and what happens next.</p><p>Over the next four weeks we will visit your business, talk to your team and customers, and study your numbers and competitors. At the end, we will present the full strategy in person.</p><p>If anything changes in the meantime, you can reach us directly.</p></div>
+          <div class="sgn">Kind regards,<br><b>Andreas Andronikou</b><br>Your Marketing Partner</div>
+          <div class="foot"><span>A.A. MARKETING AND COMMS LTD · Reg. HE444177</span><span>wecomeone.me</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="grid2 gap">
+      <div class="scene desk" style="padding:56px 20px">
+        <div class="pad-stack"><div class="pad paper-sh">
+          <div class="hd"><img src="logo/wecomeone-logo-primary.svg" alt=""><span>Notes</span></div>
+          <div class="lines"></div>
+          <div class="ft"><span>Date ____________</span><b>wecomeone.me</b></div>
+        </div></div>
+      </div>
+      <div>
+        <h3>Notepad</h3>
+        <p class="body" style="margin-top:0">A5, 50 sheets, glued at the top. A black band at the top edge, ruled lines, the website at the bottom. For meetings, workshops and training sessions.</p>
+        <table class="gap-s">
+          <tr><td>Size</td><td>A5, 148 × 210 mm</td></tr>
+          <tr><td>Lines</td><td>8 mm apart, warm grey</td></tr>
+          <tr><td>Paper</td><td>Uncoated white, 90 gsm</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>Envelope</h3>
+      <p class="body" style="margin-top:0">DL, 220 × 110 mm, with window. Logo and return address top left, a teal strip along the bottom edge.</p>
+      <div class="scene desk gap-s"><div class="cq w-dl"><div class="dl paper-sh"><img src="logo/wecomeone-logo-primary.svg" alt=""><div class="ret">Agiou Lazarou 40, 6020 Larnaka, Cyprus</div><div class="win"></div><div class="strip"></div></div></div><span class="note">Photo mockup to follow</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 SIGNAGE -->
+<section class="sec" id="signage">
+  <div class="inner">
+    <span class="num">10 · Signage</span>
+    <h2 class="title">Signage</h2>
+    <p class="lead">At the office, on the door and at events. Keep it simple: the logo, the descriptor, the address. Nothing else.</p>
+    <div class="gap-s">
+      <div class="wall">
+        <div class="cq w-plaque"><div class="plaque">
+          <span class="bolt" style="left:3cqw;top:3cqw"></span><span class="bolt" style="right:3cqw;top:3cqw"></span><span class="bolt" style="left:3cqw;bottom:3cqw"></span><span class="bolt" style="right:3cqw;bottom:3cqw"></span>
+          <img src="logo/wecomeone-logo-descriptor-reversed.svg" alt="Entrance sign">
+          <span class="ad">Agiou Lazarou 40</span>
+        </div></div>
+      </div>
+      <p class="cap">Entrance plaque: 600 × 400 mm, black brushed aluminium or acrylic, logo in white with the line in teal, four stand-off fixings.</p>
+    </div>
+    <div class="gap">
+      <div class="window">
+        <img class="vinyl" src="logo/wecomeone-logo-white.svg" alt="Window vinyl">
+        <span class="vinyl-sub">Marketing and comms</span>
+        <div class="hours"><b>Opening hours</b>Monday to Friday 09:00 to 18:00<br>Saturday and Sunday closed<br>Visits by appointment<br>wecomeone.me</div>
+        <div class="glare"></div><div class="mullion"></div><div class="frame"></div>
+      </div>
+      <p class="cap">Window vinyl: white cut vinyl on the glass, logo about 900 mm wide at eye level (centre at 1,500 mm). Opening hours on the second pane.</p>
+    </div>
+    <div class="grid2 gap">
+      <div>
+        <h3>Roll up banner</h3>
+        <p class="body" style="margin-top:0">850 × 2,000 mm for events and training. Black background, the logo in the top third, one two tone headline, the website at the bottom. Keep the bottom 200 mm empty: it disappears into the stand.</p>
+      </div>
+      <div class="panel ink" style="min-height:0;padding:30px">
+        <div class="cq w-roll"><div style="width:100%;aspect-ratio:850/2000;background:#111;border:1px solid #333;border-radius:4px;position:relative;padding:12cqw 10cqw;box-shadow:0 20px 40px rgba(0,0,0,0.5)">
+          <img src="logo/wecomeone-logo-reversed.svg" alt="" style="width:80cqw">
+          <div style="margin-top:45cqw;font-size:13cqw;line-height:1;letter-spacing:-0.04em;font-weight:800;color:#fff">Let's put the pieces <span style="color:var(--teal)">together.</span></div>
+          <div style="position:absolute;left:10cqw;bottom:30cqw;font-size:6cqw;color:#bdbab4">wecomeone.me</div>
+          <div style="position:absolute;left:0;right:0;bottom:0;height:22cqw;background:#1b1b1b;border-top:1px dashed #333;font-size:4.5cqw;color:#555;display:flex;align-items:center;justify-content:center">stand area</div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 DIGITAL -->
+<section class="sec white" id="digital">
+  <div class="inner">
+    <span class="num">11 · Digital</span>
+    <h2 class="title">Digital</h2>
+    <p class="lead">Email, social media and presentations follow the same rules: black, off white, a touch of teal, and the logo top left.</p>
+
+    <div class="gap-s">
+      <h3>Email signature</h3>
+      <div class="sig-box">
+        <div class="mail">… and we'll send the full proposal by Friday.<br><br>Kind regards,</div>
+        <div class="sig">
+          <div class="photo-s"><img src="img/founder.webp" alt=""></div>
+          <div class="t"><img src="logo/wecomeone-logo-primary.svg" alt="Wecomeone"><br><b>Andreas Andronikou</b> · Your Marketing Partner<br>+357 99 007611 · <a>wecomeone.me</a><br>Agiou Lazarou 40, 6020 Larnaka, Cyprus</div>
+        </div>
+      </div>
+      <p class="cap">Arial, 13 px. Logo as a PNG image, 140 px wide. No quotes, banners or social icons. Keep it short.</p>
+    </div>
+
+    <div class="gap">
+      <h3>Social media</h3>
+      <div class="social gap-s">
+        <div><div class="avatar"><img src="logo/wecomeone-icon-dark.svg" alt="Profile picture"></div><p class="cap" style="text-align:center">Profile picture: the main icon. Same on every platform.</p></div>
+        <div>
+          <div class="cq"><div class="li-cover">
+            <div class="safe">profile photo sits here</div>
+            <div class="ln">Let's put the pieces <span>together.</span></div>
+            <div class="url">wecomeone.me</div>
+          </div></div>
+          <p class="cap">LinkedIn cover, 1584 × 396 px. Keep text right of the profile photo area.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="gap">
+      <h3>Presentations</h3>
+      <p class="body" style="margin-top:0">16:9. Dark slides for covers and big statements, light slides for content. One idea per slide. Logo bottom right.</p>
+      <div class="grid2 gap-s">
+        <div class="cq"><div class="slide s-dark"><div class="k">The Complete Picture</div><div class="h">Your strategy,<br><span class="tl">built from the inside.</span></div><div class="p">Prepared for Client name · December 2026</div><img class="lg" src="logo/wecomeone-logo-reversed.svg" alt=""></div></div>
+        <div class="cq"><div class="slide s-light"><div class="k">What we found</div><div class="h" style="font-size:4.6cqw">How your customers<br>really see you.</div><div class="p">Short supporting text. One idea per slide, with a real photo or a simple table where it helps.</div><img class="lg" src="logo/wecomeone-logo-primary.svg" alt=""><span class="pg">04</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 DOWNLOADS -->
+<section class="sec" id="downloads">
+  <div class="inner">
+    <span class="num">12 · Downloads</span>
+    <h2 class="title">Logo files</h2>
+    <p class="lead">Use these files. Never redraw, retype or screenshot the logo.</p>
+    <p class="gap-s"><span class="status">Final files (PNG, PDF, EPS, JPG) added once the logo is approved</span></p>
+    <div class="grid3 gap-s">
+      <a class="file" href="logo/wecomeone-logo-primary.svg" download><span class="th" style="background:#fff;border:1px solid var(--line)"><img src="logo/wecomeone-logo-primary.svg" alt=""></span><span><b>Logo, primary</b><small>SVG · on light</small></span></a>
+      <a class="file" href="logo/wecomeone-logo-reversed.svg" download><span class="th" style="background:#111"><img src="logo/wecomeone-logo-reversed.svg" alt=""></span><span><b>Logo, reversed</b><small>SVG · on dark</small></span></a>
+      <a class="file" href="logo/wecomeone-logo-descriptor-primary.svg" download><span class="th" style="background:#fff;border:1px solid var(--line)"><img src="logo/wecomeone-logo-descriptor-primary.svg" alt=""></span><span><b>With descriptor</b><small>SVG · on light</small></span></a>
+      <a class="file" href="logo/wecomeone-logo-descriptor-reversed.svg" download><span class="th" style="background:#111"><img src="logo/wecomeone-logo-descriptor-reversed.svg" alt=""></span><span><b>With descriptor, reversed</b><small>SVG · on dark</small></span></a>
+      <a class="file" href="logo/wecomeone-logo-black.svg" download><span class="th" style="background:#fff;border:1px solid var(--line)"><img src="logo/wecomeone-logo-black.svg" alt=""></span><span><b>Logo, black</b><small>SVG · one colour</small></span></a>
+      <a class="file" href="logo/wecomeone-logo-white.svg" download><span class="th" style="background:#111"><img src="logo/wecomeone-logo-white.svg" alt=""></span><span><b>Logo, white</b><small>SVG · one colour</small></span></a>
+      <a class="file" href="logo/wecomeone-icon-dark.svg" download><span class="th" style="background:var(--paper);border:1px solid var(--line)"><img src="logo/wecomeone-icon-dark.svg" alt=""></span><span><b>Icon, main</b><small>SVG · square</small></span></a>
+      <a class="file" href="logo/wecomeone-icon-teal.svg" download><span class="th" style="background:var(--paper);border:1px solid var(--line)"><img src="logo/wecomeone-icon-teal.svg" alt=""></span><span><b>Icon, teal</b><small>SVG · square</small></span></a>
+      <a class="file" href="logo/wecomeone-icon-light.svg" download><span class="th" style="background:var(--paper);border:1px solid var(--line)"><img src="logo/wecomeone-icon-light.svg" alt=""></span><span><b>Icon, light</b><small>SVG · square</small></span></a>
+    </div>
+    <div class="grid2 gap">
+      <div>
+        <h3>Which file?</h3>
+        <table>
+          <tr><td style="width:30%"><b>SVG</b></td><td>Websites and anything on screen. Sharp at every size.</td></tr>
+          <tr><td><b>PNG</b></td><td>Word, PowerPoint, email signatures, social media. Transparent background.</td></tr>
+          <tr><td><b>PDF / EPS</b></td><td>Printers, sign makers, embroidery. Vector.</td></tr>
+          <tr><td><b>JPG</b></td><td>Only where transparency isn't supported. White or black background.</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Questions</h3>
+        <p class="body" style="margin-top:0">For anything this manual doesn't cover, or to approve a design before it's printed, contact our founder at <a href="mailto:hello@wecomeone.me">hello@wecomeone.me</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="end"><div class="inner"><img src="logo/wecomeone-logo-reversed.svg" alt="Wecomeone"><span>Brand manual · Version 1.0 · December 2026</span></div></footer>
+
+<template id="mk"><svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10.5 C 38 6.5, 82 12.5, 120 8.2 S 178 6.8, 197 9.4"/><path d="M14 13.4 C 62 10.6, 128 14.2, 186 11.6"/></svg></template>
+<script>
+  const t = document.getElementById('mk').innerHTML;
+  const marks = document.querySelectorAll('.marker');
+  marks.forEach(m => m.insertAdjacentHTML('beforeend', t));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-drawn'); io.unobserve(e.target); } }), { threshold: 0.6 });
+  marks.forEach(m => io.observe(m));
+</script>
+</body>
+</html>
