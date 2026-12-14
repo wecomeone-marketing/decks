@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Wecomeone website editor: how to add blog posts and case studies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --teal: #00e8b0; --teal-ink: #007a60; --ink: #111111; --paper: #f7f5f2; --white: #ffffff;
+    --muted: #55524d; --cream: #f2efe6; --mint: #d6f8ec; --line: #e4e0da; --radius: 0.5rem;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+  body { margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); }
+  a { color: var(--teal-ink); text-underline-offset: 0.2em; }
+  code, .k { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 0.92em; background: var(--white); border: 1px solid var(--line); border-radius: 0.3rem; padding: 0.05em 0.35em; }
+  strong { font-weight: 700; }
+
+  .hero { background: var(--ink); color: var(--white); padding: clamp(3.5rem, 8vw, 6.5rem) 1.25rem clamp(3rem, 6vw, 5rem); }
+  .wrap { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem; }
+  .hero .wrap { padding: 0; }
+  .brand { font-weight: 800; letter-spacing: -0.02em; font-size: 1.25rem; margin: 0 0 2.5rem; }
+  .brand span { color: var(--teal); }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.75rem; font-weight: 700; color: var(--teal); margin: 0 0 1rem; }
+  h1 { font-size: clamp(2.25rem, 1.6rem + 3vw, 3.75rem); line-height: 1.05; letter-spacing: -0.04em; margin: 0 0 1.25rem; font-weight: 700; }
+  h1 em { font-style: normal; color: var(--teal); }
+  .hero p.lead { color: rgba(255,255,255,0.72); font-size: 1.1875rem; max-width: 38rem; margin: 0; }
+
+  nav.toc { background: var(--white); border-bottom: 1px solid var(--line); }
+  nav.toc ol { list-style: none; margin: 0 auto; padding: 1.25rem; max-width: 50rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.4rem 1.5rem; counter-reset: t; }
+  nav.toc li { counter-increment: t; }
+  nav.toc a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  nav.toc a::before { content: counter(t, decimal-leading-zero) "  "; color: var(--teal-ink); font-weight: 700; }
+  nav.toc a:hover { color: var(--teal-ink); }
+
+  section { padding: clamp(3rem, 6vw, 4.5rem) 0; border-bottom: 1px solid var(--line); }
+  section:nth-of-type(even) { background: var(--white); }
+  .num { display: inline-block; font-weight: 800; color: var(--teal-ink); font-size: 0.85rem; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  h2 { font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; margin: 0 0 1rem; font-weight: 700; }
+  h3 { font-size: 1.25rem; letter-spacing: -0.02em; margin: 2.25rem 0 0.75rem; }
+  p { margin: 0 0 1rem; }
+  .muted { color: var(--muted); }
+
+  ol.steps { list-style: none; padding: 0; margin: 1.5rem 0; counter-reset: s; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 1.1rem 3rem; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: -0.05rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--teal); color: var(--ink); font-weight: 800; font-size: 0.95rem; display: grid; place-items: center; }
+  ol.steps ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
+
+  .table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.97rem; background: var(--white); border-radius: var(--radius); overflow: hidden; }
+  .table th, .table td { text-align: left; vertical-align: top; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); }
+  .table th { background: var(--ink); color: var(--white); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.03em; }
+  .table td:first-child { font-weight: 700; width: 32%; }
+  .table tr:last-child td { border-bottom: 0; }
+  .opt { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 0.05rem 0.5rem; margin-left: 0.35rem; vertical-align: 0.1em; }
+  .req { color: var(--teal-ink); border-color: var(--teal); background: var(--mint); }
+
+  .note { background: var(--mint); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .warn { background: #fff4e5; border-left: 4px solid #e8a33c; border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0; }
+  .note p:last-child, .warn p:last-child { margin: 0; }
+
+  .sizes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin: 1.5rem 0; }
+  .size { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+  .shape { background: var(--ink); border-radius: 0.3rem; margin-bottom: 1rem; display: grid; place-items: center; color: var(--teal); font-weight: 700; font-size: 0.85rem; }
+  .size h4 { margin: 0 0 0.25rem; font-size: 1.05rem; }
+  .size .px { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin: 0.25rem 0; }
+  .size p { margin: 0; font-size: 0.93rem; color: var(--muted); }
+
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.75rem; margin: 1.5rem 0; }
+  .flow div { background: var(--ink); color: var(--white); border-radius: var(--radius); padding: 1.1rem; }
+  .flow b { display: block; color: var(--teal); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+  .flow span { font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+
+  ul.rules { padding-left: 1.2rem; }
+  ul.rules li { margin-bottom: 0.4rem; }
+  footer { padding: 2.5rem 0 4rem; color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 40rem) {
+    .table td:first-child { width: auto; }
+    .table, .table tbody, .table tr, .table td { display: block; }
+    .table thead { display: none; }
+    .table tr { border-bottom: 1px solid var(--line); padding: 0.4rem 0; }
+    .table td { border: 0; padding: 0.25rem 1rem; }
+  }
+  @media print { nav.toc { display: none; } section { break-inside: avoid-page; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">wecomeone</p>
+    <p class="eyebrow">Website editor guide</p>
+    <h1>Adding blog posts and <em>case studies</em>.</h1>
+    <p class="lead">Everything you need to add or change content on wecomeone.me, step by step. Keep this page open next to the editor the first few times.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#access">Getting access</a></li>
+    <li><a href="#login">Logging in</a></li>
+    <li><a href="#blog">Adding a blog post</a></li>
+    <li><a href="#case">Adding a case study</a></li>
+    <li><a href="#images">Image sizes</a></li>
+    <li><a href="#publish">Check, then publish</a></li>
+    <li><a href="#edit">Editing and deleting</a></li>
+    <li><a href="#rules">Writing rules</a></li>
+    <li><a href="#token">When your access expires</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- 01 -->
+<section id="access">
+  <div class="wrap">
+    <span class="num">01</span>
+    <h2>Getting access</h2>
+    <p>You need two things, once: an invite to the website on GitHub, and your own personal access token (a long code that works like a key to the editor).</p>
+
+    <h3>A. Accept the GitHub invite</h3>
+    <ol class="steps">
+      <li>If you don't have one, create a free account at <a href="https://github.com/signup">github.com</a> and send your username to whoever looks after the website.</li>
+      <li>They invite you to the website. GitHub emails you: click <strong>Accept invitation</strong>.</li>
+    </ol>
+
+    <h3>B. Create your access token</h3>
+    <ol class="steps">
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new">github.com/settings/personal-access-tokens/new</a> (log in to GitHub if asked).</li>
+      <li><strong>Token name:</strong> <span class="k">Wecomeone editor</span></li>
+      <li><strong>Expiration:</strong> choose a custom date <strong>one year</strong> from today, and write it in your calendar.</li>
+      <li><strong>Resource owner:</strong> choose <strong>wecomeone-marketing</strong> (not your own name).</li>
+      <li><strong>Repository access:</strong> choose <strong>Only select repositories</strong>, then <strong>wecomeone-website</strong>.</li>
+      <li><strong>Permissions:</strong> click <strong>Add permissions</strong>, choose <strong>Contents</strong> and set it to <strong>Read and write</strong>. GitHub adds "Metadata: Read-only" by itself. Leave everything else.</li>
+      <li>Click <strong>Generate token</strong> and copy it. GitHub shows it only once.</li>
+    </ol>
+    <div class="warn">
+      <p><strong>The token is like a password.</strong> Paste it only into the editor's login box. Never send it by email or chat, and never put it in a screenshot. Everyone has their own token: don't share yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="login">
+  <div class="wrap">
+    <span class="num">02</span>
+    <h2>Logging in</h2>
+    <ol class="steps">
+      <li>Open <a href="https://wecomeone.me/admin/">wecomeone.me/admin</a></li>
+      <li>Click <strong>Sign In Using Access Token</strong>, paste your token and sign in.</li>
+      <li>Your browser remembers you. Next time, the editor opens straight away.</li>
+    </ol>
+    <p>On the left you'll see <strong>Blog posts</strong> and <strong>Case studies</strong>. Click one to see the list, and the blue <strong>New</strong> button (top right) to add one.</p>
+    <div class="note">
+      <p>The editor shows a <strong>Preview</strong> on the right while you type. It shows your text, not the final design. To see the real page, use staging (step 06).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section id="blog">
+  <div class="wrap">
+    <span class="num">03</span>
+    <h2>Adding a blog post</h2>
+    <p><strong>Blog posts</strong> → <strong>New</strong>. Fill in the fields from top to bottom. Type the <strong>title first</strong>: photos you upload are named after it.</p>
+    <table class="table">
+      <thead><tr><th>Field</th><th>What to write</th></tr></thead>
+      <tbody>
+        <tr><td>Title <span class="opt req">Required</span></td><td>The post title, as readers see it. It also becomes the web address, for example <span class="k">wecomeone.me/blogs/your-title/</span>. The address can't be changed after the first save, so check the title before you save.</td></tr>
+        <tr><td>Summary <span class="opt req">Required</span></td><td>One or two sentences. Shown on the blog cards and used for Google if you leave the Google description empty.</td></tr>
+        <tr><td>Cover image <span class="opt req">Required</span></td><td>A landscape photo. See <a href="#images">image sizes</a>.</td></tr>
+        <tr><td>Cover image description <span class="opt">Optional</span></td><td>What the photo shows, in a few words, for blind visitors and Google Images. Example: <em>Laptop showing a Google Ads dashboard</em>. If empty, the title is used.</td></tr>
+        <tr><td>Published date <span class="opt req">Required</span></td><td>Filled in with today. Newest posts show first.</td></tr>
+        <tr><td>Updated date <span class="opt">Optional</span></td><td>Only if you change the post later.</td></tr>
+        <tr><td>Google title <span class="opt">Optional</span></td><td>The blue title in Google. Up to 60 characters, ending with <span class="k">| Wecomeone</span>. If empty, the title is used.</td></tr>
+        <tr><td>Google description <span class="opt">Optional</span></td><td>The grey text under the title in Google. About 150 characters. If empty, the Summary is used.</td></tr>
+        <tr><td>Post <span class="opt req">Required</span></td><td>The text. Use <strong>Heading 2</strong> (the ¶ menu) for section headings, and the toolbar for bold, italic and links. Short paragraphs read best.</td></tr>
+      </tbody>
+    </table>
+    <p>Click <strong>Save</strong> (top right). Then go to step 06.</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section id="case">
+  <div class="wrap">
+    <span class="num">04</span>
+    <h2>Adding a case study</h2>
+    <p><strong>Case studies</strong> → <strong>New</strong>. Type the <strong>client name first</strong>: photos you upload are named after it.</p>
+    <table class="table">
+      <thead><tr><th>Field</th><th>What to write</th></tr></thead>
+      <tbody>
+        <tr><td>Client name <span class="opt req">Required</span></td><td>As the client writes it. It also becomes the web address, for example <span class="k">wecomeone.me/client-name/</span>, which can't be changed after the first save.</td></tr>
+        <tr><td>Summary <span class="opt req">Required</span></td><td>One sentence under the client name, also used on the Our work page.</td></tr>
+        <tr><td>Services <span class="opt req">Required</span></td><td>Pick one or more. They link to the matching service pages.</td></tr>
+        <tr><td>Work done <span class="opt">Optional</span></td><td>The full list, for example <span class="k">Branding · Photography · Aftermovie</span></td></tr>
+        <tr><td>Industry, Year, Location <span class="opt">Optional</span></td><td>Short, for example <em>Hospitality</em>, <em>2026</em>, <em>Larnaka</em>.</td></tr>
+        <tr><td>Cover image <span class="opt req">Required</span></td><td>The main photo, shown on Our work and at the top. See <a href="#images">image sizes</a>.</td></tr>
+        <tr><td>Gallery <span class="opt">Optional</span></td><td>Click <strong>Add photo</strong> for each photo. Drag the bars to change the order. One photo shows large; two or more show as a grid.</td></tr>
+        <tr><td>YouTube videos <span class="opt">Optional</span></td><td><strong>Add video</strong>, then type only the video ID: for <span class="k">youtube.com/watch?v=abc123</span> type <span class="k">abc123</span>.</td></tr>
+        <tr><td>Links <span class="opt">Optional</span></td><td>Tick <strong>Add Links</strong> to add the client's website and social pages. Full addresses starting with <span class="k">https://</span></td></tr>
+        <tr><td>Order on Our work <span class="opt req">Required</span></td><td>Leave it at <strong>0</strong>: new case studies show first. To move one further down, give it a higher number (lower shows first).</td></tr>
+        <tr><td>Featured case study <span class="opt">Optional</span></td><td>Only for our flagship projects, agreed beforehand. Featured ones show the four part story below.</td></tr>
+        <tr><td>Story <span class="opt">Featured only</span></td><td>The problem, what we found, what we did, what changed, and results. <strong>Real, checked numbers only.</strong></td></tr>
+        <tr><td>Client quote <span class="opt">Optional</span></td><td>Only real words from the client, with their permission. Name and role.</td></tr>
+        <tr><td>Published / Updated date</td><td>Published is filled in with today. Updated only if you change it later.</td></tr>
+        <tr><td>Google title / description <span class="opt">Optional</span></td><td>As for blog posts. Example title: <span class="k">Client Name: Case Study | Wecomeone</span>. If the description is empty, the Summary is used.</td></tr>
+        <tr><td>Text <span class="opt req">Required</span></td><td>The case study text. A few short paragraphs: the brief, what we did, the outcome. Use Heading 2 for any headings.</td></tr>
+      </tbody>
+    </table>
+    <p>Click <strong>Save</strong>. Then go to step 06.</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section id="images">
+  <div class="wrap">
+    <span class="num">05</span>
+    <h2>Image sizes</h2>
+    <p>Upload the best quality you have: <strong>JPG, PNG or iPhone photos (HEIC)</strong> all work. The editor converts every photo to the fast WebP format, shrinks it to a sensible size and names it for you. <strong>No need to rename or resize first.</strong></p>
+    <div class="sizes">
+      <div class="size">
+        <div class="shape" style="aspect-ratio:1200/630">1.91 : 1</div>
+        <h4>Blog cover</h4>
+        <p class="px">2400 × 1260 px</p>
+        <p>Landscape. At least 1600 × 840. Also used when the post is shared on social media.</p>
+      </div>
+      <div class="size">
+        <div class="shape" style="aspect-ratio:16/9">16 : 9</div>
+        <h4>Case study cover</h4>
+        <p class="px">2400 × 1350 px</p>
+        <p>Landscape. At least 1600 × 900. Keep the main subject in the <strong>centre</strong>: some places crop the edges slightly.</p>
+      </div>
+      <div class="size">
+        <div class="shape" style="aspect-ratio:4/5">any shape</div>
+        <h4>Gallery photos</h4>
+        <p class="px">1600 px wide or more</p>
+        <p>Landscape, portrait or square: never cropped. Mixing shapes looks good in the grid.</p>
+      </div>
+    </div>
+    <div class="note">
+      <p><strong>Avoid:</strong> screenshots with tiny text, photos with logos of other brands as the main subject, and blurry or very dark photos. One strong photo beats five average ones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section id="publish">
+  <div class="wrap">
+    <span class="num">06</span>
+    <h2>Check, then publish</h2>
+    <p>Saving never changes the live website straight away. Every save goes to a private copy first, called <strong>staging</strong>.</p>
+    <div class="flow">
+      <div><b>1. Save</b><span>in the editor</span></div>
+      <div><b>2. Wait 5 min</b><span>staging updates by itself</span></div>
+      <div><b>3. Check</b><span>on new.wecomeone.me</span></div>
+      <div><b>4. Publish</b><span>to wecomeone.me</span></div>
+    </div>
+    <ol class="steps">
+      <li>About 5 minutes after saving, open <a href="https://new.wecomeone.me/">new.wecomeone.me</a> (ask for the staging login if you don't have it). Check the post or case study looks right on your phone and computer: photos, headings, links.</li>
+      <li>Something wrong? Fix it in the editor, save again, and check again after 5 minutes.</li>
+      <li>When it's right, the person responsible for publishing opens <a href="https://github.com/wecomeone-marketing/wecomeone-website/actions/workflows/publish-live.yml">Publish to live on GitHub</a>, clicks <strong>Run workflow</strong>, <strong>unticks "Test run"</strong> and clicks the green <strong>Run workflow</strong> button.</li>
+      <li>After 2 to 5 minutes it shows a green tick, and the content is live on <a href="https://wecomeone.me/">wecomeone.me</a>.</li>
+    </ol>
+    <div class="note">
+      <p>You can save several posts or case studies and publish them together in one go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section id="edit">
+  <div class="wrap">
+    <span class="num">07</span>
+    <h2>Editing and deleting</h2>
+    <h3>To change something</h3>
+    <ol class="steps">
+      <li>Open the post or case study from the list, change what you need, and click <strong>Save</strong>.</li>
+      <li>For a real change to the content, set the <strong>Updated date</strong> to today. Typo fixes don't need it.</li>
+      <li>Check on staging, then publish (step 06).</li>
+    </ol>
+    <h3>To delete</h3>
+    <ol class="steps">
+      <li>Open it, click the <strong>⋮</strong> menu (top right, next to Save) and choose <strong>Delete</strong>.</li>
+      <li>Publish to live, so it disappears from the live website too.</li>
+    </ol>
+    <div class="warn">
+      <p>Deleting removes the page and its web address. If Google or other sites link to it, visitors will land on "page not found". Before deleting a published case study or post, ask whoever looks after the website: they can redirect the old address to a similar page.</p>
+    </div>
+    <p class="muted">Every save is kept in GitHub's history, so a mistake can always be undone. Just ask.</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section id="rules">
+  <div class="wrap">
+    <span class="num">08</span>
+    <h2>Writing rules</h2>
+    <p>So everything on the site sounds like one voice:</p>
+    <ul class="rules">
+      <li><strong>British English:</strong> organise, colour, programme, centre.</li>
+      <li><strong>No long dashes</strong> (— or –). Use a full stop, a comma or a colon instead.</li>
+      <li><strong>No invented numbers.</strong> Only real, checked results, ideally with the client's OK.</li>
+      <li><strong>Plain, simple words.</strong> Short sentences. Write how we'd say it to a client.</li>
+      <li>Write <strong>"our founder"</strong>, not "the founder" or "I".</li>
+      <li>Client names <strong>exactly as the client writes them</strong>, for example <em>HostBuddy AI</em>, <em>RoundUp Sessions</em>.</li>
+      <li>Service names as on the site: <em>Branding, Content Marketing, Google Ads, Social Media Management, Web Design, Web Development</em>.</li>
+      <li>No promises we can't keep ("guaranteed", "always", "number one").</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 09 -->
+<section id="token">
+  <div class="wrap">
+    <span class="num">09</span>
+    <h2>When your access expires</h2>
+    <p>Your token stops working on the date you chose (one year). The editor then asks you to sign in again. That's all: nothing is lost.</p>
+    <ol class="steps">
+      <li>Create a new token exactly as in <a href="#access">step 01 B</a>.</li>
+      <li>Sign in at <a href="https://wecomeone.me/admin/">wecomeone.me/admin</a> with the new token.</li>
+      <li>Optional: on <a href="https://github.com/settings/personal-access-tokens">your GitHub tokens page</a>, delete the old one.</li>
+    </ol>
+    <div class="note">
+      <p><strong>Lost your laptop, or think your token leaked?</strong> Delete the token straight away on your <a href="https://github.com/settings/personal-access-tokens">GitHub tokens page</a>, then make a new one. Leaving the team? Ask for your access to be removed.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Wecomeone website editor guide. Questions or something not working? Ask whoever looks after the website.</p>
+  </div>
+</footer>
+
+</body>
+</html>
