@@ -192,12 +192,13 @@
   .a4 .sgn { font-size: 2.05cqw; margin-top: 4cqw; }
   .a4 .foot { position: absolute; left: 9.5cqw; right: 9.5cqw; bottom: 6cqw; border-top: 0.25cqw solid var(--teal); padding-top: 2.2cqw; display: flex; justify-content: space-between; font-size: 1.55cqw; color: var(--muted); line-height: 1.6; }
 
-  .pad { width: 100%; aspect-ratio: 148/210; background: #fff; position: relative; border-top: 3.2cqw solid var(--ink); }
+  .pad { width: 100%; aspect-ratio: 148/210; background: #fff; position: relative; }
   .pad .hd { display: flex; justify-content: space-between; align-items: center; padding: 6cqw 8cqw 3cqw; }
   .pad .hd img { width: 30cqw; }
   .pad .hd span { font-size: 2.6cqw; color: var(--muted); }
-  .pad .lines { position: absolute; left: 8cqw; right: 8cqw; top: 20cqw; height: 112.5cqw; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(4.5cqw - 1px), #dcd7cf calc(4.5cqw - 1px), #dcd7cf 4.5cqw); }
-  .pad .ft { position: absolute; left: 8cqw; right: 8cqw; bottom: 5cqw; font-size: 2.6cqw; color: var(--muted); display: flex; justify-content: space-between; }
+  .pad .lines { position: absolute; left: 8cqw; right: 8cqw; top: 19cqw; display: flex; flex-direction: column; }
+  .pad .lines i { display: block; height: 4.4cqw; border-bottom: 1px solid #dcd7cf; }
+  .pad .ft { position: absolute; left: 8cqw; right: 8cqw; bottom: 5.5cqw; font-size: 2.6cqw; color: var(--muted); display: flex; justify-content: flex-end; }
   .pad .ft b { color: var(--ink); font-weight: 600; }
   .pad-stack { position: relative; width: 330px; container-type: inline-size; }
   .pad-stack::before, .pad-stack::after { content: ''; position: absolute; inset: 0; background: #fff; border-radius: 2px; }
@@ -711,13 +712,13 @@
       <div class="scene desk" style="padding:56px 20px">
         <div class="pad-stack"><div class="pad paper-sh">
           <div class="hd"><img src="logo/wecomeone-logo-primary.svg" alt=""><span>Notes</span></div>
-          <div class="lines"></div>
-          <div class="ft"><span>Date ____________</span><b>wecomeone.me</b></div>
+          <div class="lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ft"><b>wecomeone.me</b></div>
         </div></div>
       </div>
       <div>
         <h3>Notepad</h3>
-        <p class="body" style="margin-top:0">A5, 50 sheets, glued at the top. A black band at the top edge, 25 ruled lines, the website at the bottom. For meetings, workshops and training sessions.</p>
+        <p class="body" style="margin-top:0">A5, 50 sheets, glued at the top. Logo at the top, 25 ruled lines, the website at the bottom. For meetings, workshops and training sessions.</p>
         <table class="gap-s">
           <tr><td>Size</td><td>A5, 148 × 210 mm</td></tr>
           <tr><td>Lines</td><td>25 lines, 6.7 mm apart, warm grey</td></tr>
