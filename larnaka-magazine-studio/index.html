@@ -64,7 +64,11 @@ p{margin:0}
 .menu-btn[aria-expanded="true"] .bars span:nth-child(1){top:6px;transform:rotate(45deg)}
 .menu-btn[aria-expanded="true"] .bars span:nth-child(2){opacity:0}
 .menu-btn[aria-expanded="true"] .bars span:nth-child(3){top:6px;transform:rotate(-45deg)}
-.lang{order:4;display:flex;align-items:center;gap:6px;margin-left:24px;font-size:13px;color:var(--muted)}
+.print-btn{order:4;display:flex;align-items:center;gap:8px;margin-left:24px;background:none;border:0;padding:6px 2px;font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;cursor:pointer;transition:color .2s}
+.print-btn:hover{color:var(--ink)}
+@media (max-width:960px){.print-btn .pl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.print-btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.lang{order:5;display:flex;align-items:center;gap:6px;margin-left:20px;font-size:13px;color:var(--muted)}
 .lang button{background:none;border:0;padding:6px 2px;font:600 13px var(--body);letter-spacing:.08em;color:var(--muted);cursor:pointer}
 .lang button.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 /* Stages panel (hamburger) */
@@ -86,7 +90,7 @@ p{margin:0}
 .plegend span{display:inline-flex;align-items:center;gap:8px}
 .plegend .dot{margin:0}
 @media (max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.mast small{display:none}}
-@media (max-width:720px){.topnav{display:none}.menu-btn{margin-left:auto}.lang{margin-left:16px}.panel .pmain{display:block}}
+@media (max-width:720px){.topnav{display:none}.menu-btn{margin-left:auto}.lang{margin-left:12px}.print-btn{margin-left:14px}.panel .pmain{display:block}}
 @media (max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.mast small{display:none}}
 
@@ -289,6 +293,7 @@ footer .label{color:rgba(243,239,231,.6)}
     <nav class="topnav" aria-label="Main"><a href="#overview" data-page="overview" data-el="Επισκόπηση">Overview</a><a href="#brief" data-page="brief" data-el="Δημιουργικό Brief">Creative Brief</a></nav>
     <nav class="panel" id="nav" aria-label="Stages" hidden><div class="wrap"><ul class="pmain"><li><a href="#overview" data-page="overview"><span class="sn"></span><span data-el="Επισκόπηση">Overview</span></a></li><li><a href="#brief" data-page="brief"><span class="sn">01</span><span data-el="Δημιουργικό Brief">Creative Brief</span><i class="dot"></i></a></li></ul><div class="pgrid"><div class="pgroup"><p class="label" data-el="Εκδοτική ταυτότητα">Editorial identity</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">02</span><span data-el="Λογότυπο">Masthead</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">03</span><span data-el="Οπτική κατεύθυνση">Visual Direction</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">04</span><span data-el="Τυπογραφία">Typography</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">05</span><span data-el="Σελιδοποιητικό πλέγμα">Editorial Grid</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">06</span><span data-el="Σύστημα εξωφύλλου">Cover System</span></span></li></ul></div><div class="pgroup"><p class="label" data-el="Επιμέλεια αγγλικού κειμένου">English proofreading</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">07</span><span data-el="Περιεχόμενο και επιμέλεια">Content and Proofreading</span></span></li></ul></div><div class="pgroup"><p class="label" data-el="Σχεδιασμός περιοδικού">Magazine design</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">08</span><span data-el="Σελιδοποίηση περιοδικού">Magazine Layout</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">09</span><span data-el="Αρχεία εκτύπωσης">Print Ready Files</span></span></li></ul></div><div class="pgroup"><p class="label" data-el="Εκτύπωση και ψηφιακή έκδοση">Print and digital</p><ul><li><span class="soon" aria-disabled="true"><span class="sn">10</span><span data-el="Εκτύπωση και παράδοση">Printing and Delivery</span></span></li><li><span class="soon" aria-disabled="true"><span class="sn">11</span><span data-el="Ψηφιακή έκδοση">Digital Edition</span></span></li></ul></div></div><p class="plegend"><span><i class="dot"></i><span data-el="Υπό έγκριση">In review</span></span><span><i class="dot approved"></i><span data-el="Εγκρίθηκε">Approved</span></span><span data-el="Κάθε στάδιο ανοίγει μόλις εγκριθεί το προηγούμενο.">Each stage opens once the previous one is approved.</span></p></div></nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span><span data-el="Στάδια">Stages</span></button>
+    <button type="button" class="print-btn" id="printBtn" title="Print / Save as PDF"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 7.5V2.5h9v5"/><path d="M5.5 14.5h-3v-7h15v7h-3"/><path d="M5.5 11.5h9v6h-9z"/></svg><span class="pl" data-el="Εκτύπωση / PDF">Print / PDF</span></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" id="langEl">GR</button><span aria-hidden="true">|</span><button type="button" id="langEn" class="on">ENG</button></div>
   </div>
 </header>
@@ -446,6 +451,7 @@ footer .label{color:rgba(243,239,231,.6)}
   document.getElementById('langEl').addEventListener('click',function(){setLang('el');});
   document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
   btn.addEventListener('click',function(){setMenu(nav.hidden);});
+  document.getElementById('printBtn').addEventListener('click',function(){ setMenu(false); window.print(); });
   nav.addEventListener('click',function(e){ if(e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !nav.hidden){ setMenu(false); btn.focus(); } });
   document.addEventListener('click',function(e){ if(!nav.hidden && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false); });
