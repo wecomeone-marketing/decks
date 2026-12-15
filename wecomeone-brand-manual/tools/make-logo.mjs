@@ -39,7 +39,7 @@ function marker(x, w, size, color, widths = [3.2, 2]) {
     paths: [{ w: widths[0], d: LINE1, opacity: 1 }, { w: widths[1], d: LINE2, opacity: 0.75 }] } };
 }
 
-function wordmark({ text = INK, line = TEAL, descriptor = null, sub = '#55524d' }) {
+function wordmark({ text = INK, line = TEAL, descriptor = null, sub = null }) {
   const LS = -0.045;
   const a = run(bold, 'we', 0, EM, LS);
   const b = run(reg, 'comeone', a.end, EM, LS);
@@ -48,10 +48,17 @@ function wordmark({ text = INK, line = TEAL, descriptor = null, sub = '#55524d' 
   const ops = [{ type: 'fill', d: a.d, color: text }, { type: 'fill', d: b.d, color: text }, m.op];
   let minY = -xH - 30, maxY = m.bottom, maxX = b.end - LS * EM, minX = -0.03 * a.end - 10;
   if (descriptor) {
-    const size = EM * 13 / 64, y = maxY + EM * 0.26 + size * 0.72;
-    const t = run(med, descriptor.toUpperCase(), 0, size, 0.32);
-    ops.push({ type: 'fill', d: t.d, color: sub, ty: y });
-    maxY = y + 20; maxX = Math.max(maxX, t.end - 0.32 * size);
+    // Plus Jakarta Sans Regular, right aligned under "comeone", close to it (approved example 2026-12-15):
+    // gap under the baseline 0.22 x-height, capital height 0.31 x-height, width 0.61 of the wordmark
+    const D = descriptor.toUpperCase(), right = b.end - 0.02 * EM, width = 0.61 * right;
+    const capR = reg.capHeight / reg.unitsPerEm;
+    const size = 0.31 * xH / capR;
+    const plain = run(reg, D, 0, size, 0).end;
+    const LSD = (width - plain) / ((D.length - 1) * size);
+    const t = run(reg, D, right - width, size, LSD);
+    const y = 0.53 * xH;
+    ops.push({ type: 'fill', d: t.d, color: sub ?? text, ty: y });
+    maxY = Math.max(maxY, y + 10);
   }
   const pad = 20;
   return { vb: [minX - pad, minY - pad, maxX - minX + 2 * pad, maxY - minY + 2 * pad], ops };
@@ -125,8 +132,8 @@ const files = {
   'wecomeone-logo-reversed': wordmark({ text: WHITE }),
   'wecomeone-logo-black': wordmark({ text: INK, line: INK }),
   'wecomeone-logo-white': wordmark({ text: WHITE, line: WHITE }),
-  'wecomeone-logo-descriptor-primary': wordmark({ descriptor: 'marketing and comms' }),
-  'wecomeone-logo-descriptor-reversed': wordmark({ text: WHITE, descriptor: 'marketing and comms', sub: '#bdbab4' }),
+  'wecomeone-logo-descriptor-primary': wordmark({ descriptor: 'your marketing partner' }),
+  'wecomeone-logo-descriptor-reversed': wordmark({ text: WHITE, descriptor: 'your marketing partner' }),
   'wecomeone-icon-dark': icon({}),
   'wecomeone-icon-teal': icon({ bg: TEAL, text: INK, line: INK }),
   'wecomeone-icon-light': icon({ bg: '#f7f5f2', text: INK }),
