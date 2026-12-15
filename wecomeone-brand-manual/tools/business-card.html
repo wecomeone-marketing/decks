@@ -3,6 +3,7 @@
 <!-- Print file: trim 85 x 55 mm, bleed 3 mm, crop marks. Page 103 x 73 mm. Page 1 front, page 2 back. -->
 <style>
 @font-face{font-family:PJS;font-weight:400;src:url(file:///C:/Dev/wecomeone-website/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:PJS;font-weight:300;src:url(file:///C:/Dev/wecomeone-website/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-300-normal.woff2) format('woff2')}
 @font-face{font-family:PJS;font-weight:600;src:url(file:///C:/Dev/wecomeone-website/node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2) format('woff2')}
 @page{size:103mm 73mm;margin:0}
 *{box-sizing:border-box}
@@ -23,9 +24,7 @@ html,body{margin:0;font-family:PJS,sans-serif;-webkit-print-color-adjust:exact;p
 .bcard .ct{margin-top:auto;font-size:2.55cqw;white-space:nowrap;line-height:1.25;display:grid;gap:2.4cqw}
 .bcard .ct div{display:flex;gap:2.6cqw;align-items:flex-start}
 .bcard .ct svg{width:3.4cqw;height:3.4cqw;flex:none;margin-top:-0.2cqw}
-.bcard .phrase{position:absolute;right:8cqw;bottom:8cqw;font-size:4cqw;line-height:1.18}
-.bcard .phrase div{display:flex;justify-content:flex-end}
-.bcard .phrase span{width:3.4cqw;text-align:center}
+.bcard .phrase{position:absolute;right:8cqw;bottom:8cqw;font-size:4.4cqw;line-height:1.08;font-weight:300;letter-spacing:0.14em;text-align:right;margin-right:-0.14em}
 .marker{position:relative}
 .marker > svg{position:absolute;left:-3%;bottom:-0.3em;width:106%;height:0.4em;overflow:visible}
 .marker path{fill:none;stroke:#00e8b0;stroke-width:3.2;stroke-linecap:round}
@@ -34,7 +33,7 @@ html,body{margin:0;font-family:PJS,sans-serif;-webkit-print-color-adjust:exact;p
 <div class="page front"><div class="bleed"></div><div class="trim"><img src="{{LOGO}}/wecomeone-logo-reversed.svg" alt=""></div><i class="m v" style="left:9mm;top:0"></i><i class="m v" style="left:94mm;top:0"></i><i class="m v" style="left:9mm;bottom:0"></i><i class="m v" style="left:94mm;bottom:0"></i><i class="m h" style="top:9mm;left:0"></i><i class="m h" style="top:64mm;left:0"></i><i class="m h" style="top:9mm;right:0"></i><i class="m h" style="top:64mm;right:0"></i></div>
 <div class="page back"><div class="trim"><div class="bcard"><div class="who"><div class="nm">Andreas Andronikou</div><div class="rl">Your Marketing Partner</div></div>
         <div class="ct"><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><path fill="#fff" d="M9.2 6.6c.3-.3.8-.3 1 .1l1 1.8c.2.3.1.7-.1 1l-.8.8c.5 1.1 1.4 2 2.5 2.5l.8-.8c.3-.3.7-.3 1-.1l1.8 1c.4.2.4.7.1 1l-1 1c-.6.6-1.5.7-2.2.4-2.4-1-4.3-2.9-5.3-5.3-.3-.7-.2-1.6.4-2.2z"/></svg><span>+357 24 257 472 | +357 99 007 611</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><rect x="6.5" y="8" width="11" height="8" rx="1.2" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M7 8.8l5 3.6 5-3.6" fill="none" stroke="#fff" stroke-width="1.4"/></svg><span>hello@wecomeone.me</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><g fill="none" stroke="#fff" stroke-width="1.2"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="2.6" ry="6"/><path d="M6 12h12M7 9h10M7 15h10"/></g></svg><span>wecomeone.me</span></div><div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#111"/><path fill="#fff" d="M12 5.5a4.3 4.3 0 0 0-4.3 4.3c0 3.1 4.3 8.2 4.3 8.2s4.3-5.1 4.3-8.2A4.3 4.3 0 0 0 12 5.5zm0 6a1.7 1.7 0 1 1 0-3.4 1.7 1.7 0 0 1 0 3.4z"/></svg><span>Agiou Lazarou 40, 6020<br>Larnaka, Cyprus</span></div></div>
-        <div class="phrase"><div><span>l</span><span>e</span><span>t</span><span>'</span><span>s</span></div><div><span>p</span><span>u</span><span>t</span><span>&nbsp;</span><span>t</span><span>h</span><span>e</span></div><div><span>p</span><span>i</span><span>e</span><span>c</span><span>e</span><span>s</span></div><div class="marker" style="display:flex"><span>t</span><span>o</span><span>g</span><span>e</span><span>t</span><span>h</span><span>e</span><span>r</span><span>.</span></div></div>
+        <div class="phrase">let’s<br>put the<br>pieces<br>together</div>
       </div></div><i class="m v" style="left:9mm;top:0"></i><i class="m v" style="left:94mm;top:0"></i><i class="m v" style="left:9mm;bottom:0"></i><i class="m v" style="left:94mm;bottom:0"></i><i class="m h" style="top:9mm;left:0"></i><i class="m h" style="top:64mm;left:0"></i><i class="m h" style="top:9mm;right:0"></i><i class="m h" style="top:64mm;right:0"></i></div>
 <template id="mk"><svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M3 10.5 C 38 6.5, 82 12.5, 120 8.2 S 178 6.8, 197 9.4"/><path d="M14 13.4 C 62 10.6, 128 14.2, 186 11.6"/></svg></template>
 <script>const t=document.getElementById('mk').innerHTML;document.querySelectorAll('.marker').forEach(m=>m.insertAdjacentHTML('beforeend',t));</script>
