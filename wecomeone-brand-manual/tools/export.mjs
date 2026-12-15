@@ -64,5 +64,11 @@ const cardHtml = path.join(TMP, 'business-card.html');
 fs.writeFileSync(cardHtml, card);
 pdf(cardHtml, path.join(OUT, 'Print', 'wecomeone-business-card-85x55-3mm-bleed.pdf'));
 
+// Letterhead: print-ready A4 PDF
+const lh = fs.readFileSync(path.join(ROOT, 'tools/letterhead.html'), 'utf8').replaceAll('{{LOGO}}', 'file:///' + LOGO.replace(/\\/g, '/'));
+const lhHtml = path.join(TMP, 'letterhead.html');
+fs.writeFileSync(lhHtml, lh);
+pdf(lhHtml, path.join(OUT, 'Print', 'wecomeone-letterhead-a4.pdf'));
+
 fs.rmSync(TMP, { recursive: true, force: true });
 console.log('done:', OUT);
