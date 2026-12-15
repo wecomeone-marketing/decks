@@ -259,6 +259,27 @@ footer .label{color:rgba(243,239,231,.6)}
 @media (min-width:1024px){.contact{flex-wrap:nowrap;gap:28px;white-space:nowrap;font-size:14px}}
 @media (max-width:760px){footer .wrap{grid-template-columns:1fr}.credit{text-align:left}}
 
+
+/* Print: clean pages when printed or saved as PDF */
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+  :root:not(#lk-print){color-scheme:light;--paper:#F6F5F2; --paper-2:#EDEBE6; --ink:#15171C; --muted:#67645D; --rule:#D8D5CE;   --accent:#C8741A; --accent-ink:#9A560E; --sea:#17313F; --sea-ink:#F3EFE7; --band:#ECE5D8;   --ok:#2F6E4F; --ok-bg:#E2EEE7;   --rev:#2F55FF; --rev-bg:#EEF1FF; --paper:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html{scroll-padding-top:0}
+  body{font-size:10.5pt;background:#fff}
+  .bar,.panel{display:none!important}
+  .wrap{max-width:none;padding-inline:0}
+  .tbl{overflow:visible}
+  table{page-break-inside:auto}
+  .otoc{display:block}
+  .bbody li,.q li,tr,.principles li,.otoc .item,.otoc .part,.note,.tfd>div,.mintro li,.stage,.svc,.spec,.steps li,.route .cover{break-inside:avoid;page-break-inside:avoid}
+  h1,h2,h3,h4,.bhead,.part{break-after:avoid;page-break-after:avoid}
+  .phead{padding-block:0 18px}
+  .bsec{padding-block:22px;grid-template-columns:180px minmax(0,1fr)}
+  .hero,.band,.osec{padding-block:28px}
+  footer{padding-block:20px;break-inside:avoid}
+  footer .wrap{padding-inline:16px}
+}
 </style>
 </head>
 <body>
