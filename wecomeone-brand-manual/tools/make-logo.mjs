@@ -40,23 +40,26 @@ function marker(x, w, size, color, widths = [3.2, 2]) {
 }
 
 function wordmark({ text = INK, line = TEAL, descriptor = null, sub = null }) {
+  // 2026-12-15: "we" bold, "come" regular, "one" bold, marker line under "one"
   const LS = -0.045;
   const a = run(bold, 'we', 0, EM, LS);
-  const b = run(reg, 'comeone', a.end, EM, LS);
-  const m = marker(0, a.end, EM, line);
+  const b = run(reg, 'come', a.end, EM, LS);
+  const c = run(bold, 'one', b.end, EM, LS);
+  const m = marker(b.end, c.end - b.end, EM, line);
   const xH = bold.xHeight / bold.unitsPerEm * EM;
-  const ops = [{ type: 'fill', d: a.d, color: text }, { type: 'fill', d: b.d, color: text }, m.op];
-  let minY = -xH - 30, maxY = m.bottom, maxX = b.end - LS * EM, minX = -0.03 * a.end - 10;
+  const ops = [{ type: 'fill', d: a.d, color: text }, { type: 'fill', d: b.d, color: text }, { type: 'fill', d: c.d, color: text }, m.op];
+  const right = c.end - LS * EM;
+  let minY = -xH - 30, maxY = m.bottom, maxX = Math.max(right, b.end + 1.03 * (c.end - b.end)) + 10, minX = -10;
   if (descriptor) {
-    // Plus Jakarta Sans Regular, right aligned under "comeone", close to it (approved example 2026-12-15):
-    // gap under the baseline 0.22 x-height, capital height 0.31 x-height, width 0.61 of the wordmark
-    const D = descriptor.toUpperCase(), right = b.end - 0.02 * EM, width = 0.61 * right;
+    // Plus Jakarta Sans Regular, on the left under "wecome", level with the line (approved example 2026-12-15):
+    // gap under the baseline 0.31 x-height, capital height 0.33 x-height, starts 3% in, width 0.64 of the wordmark
+    const D = descriptor.toUpperCase(), width = 0.64 * right, left = 0.03 * right;
     const capR = reg.capHeight / reg.unitsPerEm;
-    const size = 0.31 * xH / capR;
+    const size = 0.33 * xH / capR;
     const plain = run(reg, D, 0, size, 0).end;
     const LSD = (width - plain) / ((D.length - 1) * size);
-    const t = run(reg, D, right - width, size, LSD);
-    const y = 0.53 * xH;
+    const t = run(reg, D, left, size, LSD);
+    const y = 0.64 * xH;
     ops.push({ type: 'fill', d: t.d, color: sub ?? text, ty: y });
     maxY = Math.max(maxY, y + 10);
   }
@@ -65,10 +68,13 @@ function wordmark({ text = INK, line = TEAL, descriptor = null, sub = null }) {
 }
 
 function icon({ bg = INK, text = WHITE, line = TEAL, radius = 0.235, transparent = false }) {
-  const LS = -0.045, S = 1000, size = 440;
-  const a = run(bold, 'we', 0, size, LS);
+  // "one" in bold with the marker line, same visual width as the earlier "we" icon
+  const LS = -0.045, S = 1000;
+  const we = run(bold, 'we', 0, 440, LS).end, one1 = run(bold, 'one', 0, 1, LS).end;
+  const size = Math.min(440, 1.08 * we / one1);
+  const a = run(bold, 'one', 0, size, LS);
   const x0 = (S - (a.end - LS * size)) / 2;
-  const g = run(bold, 'we', x0, size, LS);
+  const g = run(bold, 'one', x0, size, LS);
   const m = marker(x0, a.end, size, line, [4, 2.6]);
   const xH = bold.xHeight / bold.unitsPerEm * size;
   const base = (S - (xH + m.bottom)) / 2 + xH;
