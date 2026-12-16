@@ -51,17 +51,23 @@ function wordmark({ text = INK, line = TEAL, descriptor = null, sub = null }) {
   const right = c.end - LS * EM;
   let minY = -xH - 30, maxY = m.bottom, maxX = Math.max(right, b.end + 1.03 * (c.end - b.end)) + 10, minX = -10;
   if (descriptor) {
-    // Plus Jakarta Sans Regular, on the left under "wecome", level with the line (approved example 2026-12-15):
-    // gap under the baseline 0.31 x-height, capital height 0.33 x-height, starts 3% in, width 0.64 of the wordmark
+    // Plus Jakarta Sans Regular, on the left under "wecome". Corrected 2026-12-16 from Andreas's guide lines:
+    // the descriptor sits close under the wordmark (capitals from 0.23 to 0.60 of the x-height below the baseline)
+    // and the marker line fills exactly the same band, so its top and bottom line up with the capitals.
+    // Starts 3% in, width 0.64 of the wordmark.
     const D = descriptor.toUpperCase(), width = 0.64 * right, left = 0.03 * right;
     const capR = reg.capHeight / reg.unitsPerEm;
-    const size = 0.33 * xH / capR;
+    const capTop = 0.23 * xH, y = 0.60 * xH;
+    const size = (y - capTop) / capR;
     const plain = run(reg, D, 0, size, 0).end;
     const LSD = (width - plain) / ((D.length - 1) * size);
     const t = run(reg, D, left, size, LSD);
-    const y = 0.64 * xH;
     ops.push({ type: 'fill', d: t.d, color: sub ?? text, ty: y });
-    maxY = Math.max(maxY, y + 10);
+    // The drawn line (with its stroke) covers about 5.5 to 14.4 of its 16 unit box: fit that to the capital band.
+    const sy = (y - capTop) / (14.4 - 5.5);
+    m.op.sy = sy;
+    m.op.ty = capTop - 5.5 * sy;
+    maxY = Math.max(maxY, y + 10, m.op.ty + 16 * sy);
   }
   const pad = 20;
   return { vb: [minX - pad, minY - pad, maxX - minX + 2 * pad, maxY - minY + 2 * pad], ops };
